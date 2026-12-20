@@ -779,6 +779,47 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
   line-height: 1.72;
 }
 
+.lyrics-card.image-mode {
+  padding: 14px;
+}
+
+.lyrics-image-scroll {
+  overflow: auto;
+  border-radius: 14px;
+  background: rgba(7, 17, 13, 0.7);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.lyrics-img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+.lyrics-img-status {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.dock-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(30, 76, 57, 0.52);
+  border: 1px solid rgba(85, 194, 142, 0.28);
+  color: #B4EBD0;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
 /* Reader Dock */
 .reader-dock {
   position: fixed;
@@ -1382,13 +1423,6 @@ body.in-song .toast {
     </nav>
 
     <div class="sidebar-footer">
-      <button type="button" class="side-toggle" id="snow-toggle-side" aria-pressed="true">
-        <span class="side-toggle-left">
-          <span data-ico="snow"></span>
-          <span>Snowfall</span>
-        </span>
-        <span class="toggle-state">On</span>
-      </button>
       <button type="button" class="side-toggle" id="awake-toggle-side" aria-pressed="false" hidden>
         <span class="side-toggle-left">
           <span data-ico="bulb"></span>
@@ -1455,7 +1489,6 @@ let serviceState = "loading"; // "loading" | "open" | "closed" | "error"
 let lang = store.get("cp_lang", "ml") === "mg" ? "mg" : "ml";
 let size = Math.min(2.2, Math.max(0.9, parseFloat(store.get("cp_size", "1.25")) || 1.25));
 let favorites = new Set(store.getJson("cp_favs", []).map(Number).filter(Number.isFinite));
-let snowEnabled = store.get("cp_snow", reducedMotion.matches ? "0" : "1") === "1";
 let searchQuery = "";
 let filterMode = "all"; // "all" | "saved"
 const storedLastSong = parseInt(store.get("cp_last_song", ""), 10);
@@ -1495,8 +1528,8 @@ function svg(markup, cls = "") {
 const ICONS = {
   carols: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
   about: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
-  snow: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>`,
   bulb: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>`,
+  extLink: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
   search: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
   close: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
   back: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
@@ -1513,6 +1546,27 @@ const ICONS = {
 function bethlehemStar() {
   const gid = "starHalo-" + (++svgSeq);
   return `<svg viewBox="0 0 100 108" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="#F2B84B" stop-opacity=".88"/><stop offset="1" stop-color="#F2B84B" stop-opacity="0"/></radialGradient></defs><line x1="50" y1="0" x2="50" y2="26" stroke="#D9E6DF" stroke-opacity=".45" stroke-width="1.8"/><circle class="star-glow" cx="50" cy="60" r="44" fill="url(#${gid})"/><circle cx="44" cy="24" r="3" fill="#C93B4B"/><circle cx="56" cy="24" r="3" fill="#C93B4B"/><circle cx="50" cy="20" r="3.2" fill="#E55B6A"/><polygon class="star-body" fill="#F2B84B" points="50,26 55.7,46.1 74,36 63.9,54.3 84,60 63.9,65.7 74,84 55.7,73.9 50,94 44.3,73.9 26,84 36.1,65.7 16,60 36.1,54.3 26,36 44.3,46.1"/><circle class="star-core" cx="50" cy="60" r="9" fill="#FFF6D6"/></svg>`;
+}
+
+function hasText(v) {
+  return typeof v === "string" && v.trim().length > 0;
+}
+
+function isSafeImageSrc(v) {
+  if (!hasText(v)) return false;
+  const u = v.trim();
+  if (/^https?:\/\//i.test(u) || /^data:image\//i.test(u)) return true;
+  return !/^[a-z][a-z0-9+.-]*:/i.test(u);
+}
+
+function getLyricsImage(s) {
+  if (!s || hasText(s.lyrics) || hasText(s.lyricsManglish)) return "";
+  if (isSafeImageSrc(s.image)) return s.image.trim();
+  if (s.image === true) {
+    const cand = [s.imageLink, s.imageUrl, s.lyricsImage, s.img, s.url].find(isSafeImageSrc);
+    return cand ? cand.trim() : "";
+  }
+  return "";
 }
 
 function initChrome() {
@@ -1536,8 +1590,6 @@ function initChrome() {
     ...bulbs
   );
 
-  const snowBtn = document.getElementById("snow-toggle-side");
-  snowBtn.addEventListener("click", toggleSnow);
   const awakeBtn = document.getElementById("awake-toggle-side");
   if ("wakeLock" in navigator) {
     awakeBtn.hidden = false;
@@ -1554,27 +1606,13 @@ function showToast(msg) {
 }
 
 function syncChromeToggles() {
-  const snowSide = document.getElementById("snow-toggle-side");
-  if (snowSide) {
-    snowSide.setAttribute("aria-pressed", String(snowEnabled));
-    snowSide.querySelector(".toggle-state").textContent = snowEnabled ? "On" : "Off";
-  }
   const awakeSide = document.getElementById("awake-toggle-side");
   if (awakeSide) {
     awakeSide.setAttribute("aria-pressed", String(awakeWanted));
     awakeSide.querySelector(".toggle-state").textContent = awakeWanted ? "On" : "Off";
   }
   const snowCanvas = document.getElementById("snow");
-  if (snowCanvas) snowCanvas.style.display = snowEnabled && !reducedMotion.matches ? "block" : "none";
-}
-
-function toggleSnow() {
-  snowEnabled = !snowEnabled;
-  store.set("cp_snow", snowEnabled ? "1" : "0");
-  syncChromeToggles();
-  updateSnowLoop();
-  renderTopbar();
-  showToast(snowEnabled ? "Snowfall enabled" : "Snowfall paused");
+  if (snowCanvas) snowCanvas.style.display = !reducedMotion.matches ? "block" : "none";
 }
 
 async function acquireWakeLock() {
@@ -1648,6 +1686,11 @@ function renderTopbar() {
   if (activeScreen === "song" && currentSongObj) {
     const s = currentSongObj;
     const isFav = favorites.has(s.id);
+    const hasLyrics = hasText(s.lyrics);
+    const hasMg = hasText(s.lyricsManglish);
+    const imageUrl = getLyricsImage(s);
+    const isImageMode = !hasLyrics && !hasMg && Boolean(imageUrl);
+
     const favBtn = h("button", {
       type: "button",
       className: "icon-btn" + (isFav ? " fav-active" : ""),
@@ -1660,26 +1703,39 @@ function renderTopbar() {
       }
     }, svg(isFav ? ICONS.starFilled : ICONS.starOutline));
 
-    const copyBtn = h("button", {
-      type: "button",
-      className: "icon-btn",
-      "aria-label": "Copy lyrics",
-      title: "Copy lyrics",
-      onclick: async () => {
-        const useMg = lang === "mg" && !!s.lyricsManglish;
-        const text = [s.title, s.englishTitle, "", useMg ? s.lyricsManglish : s.lyrics].filter(Boolean).join("\n");
-        try {
-          await navigator.clipboard.writeText(text);
-          copyBtn.replaceChildren(svg(ICONS.check));
-          showToast("Lyrics copied");
-          setTimeout(() => copyBtn.replaceChildren(svg(ICONS.copy)), 1500);
-        } catch {
-          showToast("Could not copy lyrics");
-        }
-      }
-    }, svg(ICONS.copy));
+    actions.push(favBtn);
 
-    actions.push(favBtn, copyBtn);
+    if (isImageMode) {
+      actions.push(h("a", {
+        href: imageUrl,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        className: "icon-btn",
+        "aria-label": "Open lyrics image in new tab",
+        title: "Open image"
+      }, svg(ICONS.extLink)));
+    } else if (hasLyrics || hasMg) {
+      const copyBtn = h("button", {
+        type: "button",
+        className: "icon-btn",
+        "aria-label": "Copy lyrics",
+        title: "Copy lyrics",
+        onclick: async () => {
+          const useMg = hasMg && (lang === "mg" || !hasLyrics);
+          const text = [s.title, s.englishTitle, "", useMg ? s.lyricsManglish : s.lyrics].filter(Boolean).join("\n");
+          try {
+            await navigator.clipboard.writeText(text);
+            copyBtn.replaceChildren(svg(ICONS.check));
+            showToast("Lyrics copied");
+            setTimeout(() => copyBtn.replaceChildren(svg(ICONS.copy)), 1500);
+          } catch {
+            showToast("Could not copy lyrics");
+          }
+        }
+      }, svg(ICONS.copy));
+      actions.push(copyBtn);
+    }
+
     if ("wakeLock" in navigator) {
       actions.push(h("button", {
         type: "button",
@@ -1706,15 +1762,6 @@ function renderTopbar() {
   const statusText = serviceState === "open" ? "Open" : serviceState === "closed" ? "Closed" : serviceState === "error" ? "Offline" : "Loading";
   const statusClass = serviceState === "open" ? " open" : serviceState === "closed" ? " closed" : "";
 
-  const mobileSnowBtn = h("button", {
-    type: "button",
-    className: "icon-btn mobile-only",
-    "aria-pressed": String(snowEnabled),
-    "aria-label": "Toggle snowfall",
-    title: "Toggle snowfall",
-    onclick: toggleSnow
-  }, svg(ICONS.snow));
-
   const titleText = isAbout ? "About Carol Petti" : "Carol Petti";
   const subText = isAbout ? "കരോൾ പെട്ടിയെക്കുറിച്ച്" : "കരോൾ പെട്ടി · Kalathattu Granthasala";
 
@@ -1731,7 +1778,6 @@ function renderTopbar() {
         h("span", { className: "status-dot" }),
         h("span", {}, statusText)
       ),
-      mobileSnowBtn,
       ...(serviceState === "open" && !isAbout
         ? [h("span", { className: "status-pill open desktop-only" },
             h("span", { className: "status-dot" }),
@@ -2028,7 +2074,8 @@ function showList() {
       const metaKids = [];
       if (s.englishTitle) metaKids.push(h("span", { className: "song-eng" }, s.englishTitle));
       if (known(s.artist)) metaKids.push(h("span", { className: "song-badge" }, s.artist));
-      if (s.lyricsManglish) metaKids.push(h("span", { className: "song-badge" }, "Manglish"));
+      if (hasText(s.lyricsManglish)) metaKids.push(h("span", { className: "song-badge" }, "Manglish"));
+      else if (getLyricsImage(s)) metaKids.push(h("span", { className: "song-badge" }, "Image"));
 
       return h("li", { className: "song-card" },
         h("a", { className: "song-link", href: "#song-" + s.id },
@@ -2065,16 +2112,160 @@ function showList() {
 }
 
 function showSong(s) {
-  const hasMg = !!s.lyricsManglish;
+  const hasLyrics = hasText(s.lyrics);
+  const hasMg = hasText(s.lyricsManglish);
+  const imageUrl = getLyricsImage(s);
+  const isImageMode = !hasLyrics && !hasMg && Boolean(imageUrl);
   const known = v => v && v !== "Unknown";
   const credits = [
-    known(s.artist) && "Sung by " + s.artist,
+    known(s.artist) && "Artist: " + s.artist,
     known(s.composer) && "Music: " + s.composer
   ].filter(Boolean);
 
   const idx = songs.findIndex(x => x.id === s.id);
   const prevSong = idx > 0 ? songs[idx - 1] : null;
   const nextSong = idx >= 0 && idx < songs.length - 1 ? songs[idx + 1] : null;
+
+  const badgeLabel = isImageMode
+    ? "Image Lyrics"
+    : hasLyrics && hasMg
+    ? "ML + Manglish"
+    : hasMg
+    ? "Manglish"
+    : hasLyrics
+    ? "Malayalam"
+    : null;
+
+  const headerCard = h("section", { className: "reader-header-card" },
+    h("div", { className: "reader-badge-row" },
+      h("span", { className: "carol-pill" }, "Carol #" + String(s.id).padStart(2, "0") + " · " + (idx + 1) + " of " + songs.length),
+      badgeLabel ? h("span", { className: "song-badge" }, badgeLabel) : null
+    ),
+    h("h2", { className: "reader-title", lang: "ml" }, s.title),
+    ...(s.englishTitle ? [h("p", { className: "reader-eng" }, s.englishTitle)] : []),
+    ...(credits.length
+      ? [h("div", { className: "credits-row" }, ...credits.map(c => h("span", { className: "credit-pill" }, c)))]
+      : [])
+  );
+
+  const navButtons = h("div", { className: "dock-group" },
+    h("button", {
+      type: "button",
+      className: "dock-btn",
+      disabled: !prevSong,
+      "aria-label": "Previous carol",
+      onclick: () => { if (prevSong) location.hash = "#song-" + prevSong.id; }
+    }, svg(ICONS.back)),
+    h("button", {
+      type: "button",
+      className: "dock-btn",
+      disabled: !nextSong,
+      "aria-label": "Next carol",
+      onclick: () => { if (nextSong) location.hash = "#song-" + nextSong.id; }
+    }, svg(ICONS.next))
+  );
+
+  if (isImageMode) {
+    let imgZoom = 100;
+    const zoomLabel = h("button", {
+      type: "button",
+      className: "size-readout",
+      title: "Reset zoom",
+      "aria-label": "Reset image zoom",
+      onclick: () => { imgZoom = 100; paintImg(); }
+    }, "100%");
+
+    const statusBox = h("div", { className: "lyrics-img-status" }, "Loading lyrics image…");
+    const imgEl = h("img", {
+      className: "lyrics-img",
+      src: imageUrl,
+      alt: (s.englishTitle || s.title || "Carol") + " lyrics",
+      hidden: true
+    });
+    const imgScroll = h("div", { className: "lyrics-image-scroll" }, statusBox, imgEl);
+
+    function paintImg() {
+      imgEl.style.width = imgZoom + "%";
+      zoomLabel.textContent = imgZoom + "%";
+    }
+
+    imgEl.onload = () => {
+      statusBox.hidden = true;
+      imgEl.hidden = false;
+      paintImg();
+    };
+
+    imgEl.onerror = () => {
+      imgEl.hidden = true;
+      statusBox.hidden = false;
+      statusBox.replaceChildren(
+        h("p", { style: "margin:0 0 10px;color:var(--text-primary);font-weight:600" }, "Couldn’t load the lyrics image."),
+        h("div", { className: "state-actions", style: "margin-top:10px" },
+          h("button", {
+            type: "button",
+            className: "btn-secondary",
+            onclick: () => {
+              statusBox.textContent = "Loading lyrics image…";
+              imgEl.src = imageUrl + (imageUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+            }
+          }, "Retry"),
+          h("a", {
+            href: imageUrl,
+            target: "_blank",
+            rel: "noopener noreferrer",
+            className: "btn-primary"
+          }, "Open Image Link")
+        )
+      );
+    };
+
+    const dock = h("div", { className: "reader-dock", role: "toolbar", "aria-label": "Lyrics image controls" },
+      h("div", { className: "reader-dock-inner" },
+        h("span", { className: "dock-tag" }, "Image Lyrics"),
+        h("div", { className: "dock-group" },
+          h("button", {
+            type: "button",
+            className: "dock-btn",
+            "aria-label": "Zoom out",
+            onclick: () => { imgZoom = Math.max(100, imgZoom - 25); paintImg(); }
+          }, "−"),
+          zoomLabel,
+          h("button", {
+            type: "button",
+            className: "dock-btn",
+            "aria-label": "Zoom in",
+            onclick: () => { imgZoom = Math.min(250, imgZoom + 25); paintImg(); }
+          }, "+")
+        ),
+        navButtons
+      )
+    );
+
+    app.replaceChildren(h("div", { className: "screen-anim" },
+      headerCard,
+      h("section", { className: "lyrics-card image-mode" }, imgScroll),
+      dock
+    ));
+    return;
+  }
+
+  if (!hasLyrics && !hasMg) {
+    const dock = h("div", { className: "reader-dock", role: "toolbar", "aria-label": "Carol navigation" },
+      h("div", { className: "reader-dock-inner" },
+        h("span", { className: "dock-tag" }, "No Lyrics"),
+        navButtons
+      )
+    );
+    app.replaceChildren(h("div", { className: "screen-anim" },
+      headerCard,
+      h("section", { className: "state-card" },
+        h("p", { className: "big" }, "Lyrics not available yet"),
+        h("p", { className: "small" }, "This carol does not have text or image lyrics added yet.")
+      ),
+      dock
+    ));
+    return;
+  }
 
   const lyr = h("pre", { className: "lyrics" });
   const btnMl = h("button", {
@@ -2096,7 +2287,7 @@ function showSong(s) {
   });
 
   function paint() {
-    const mg = lang === "mg" && hasMg;
+    const mg = hasMg && (lang === "mg" || !hasLyrics);
     lyr.className = "lyrics " + (mg ? "en" : "ml");
     lyr.textContent = mg ? s.lyricsManglish : s.lyrics;
     lyr.style.fontSize = size + "rem";
@@ -2107,21 +2298,12 @@ function showSong(s) {
 
   paint();
 
-  const headerCard = h("section", { className: "reader-header-card" },
-    h("div", { className: "reader-badge-row" },
-      h("span", { className: "carol-pill" }, "Carol #" + String(s.id).padStart(2, "0") + " · " + (idx + 1) + " of " + songs.length),
-      hasMg ? h("span", { className: "song-badge" }, "ML + Manglish") : null
-    ),
-    h("h2", { className: "reader-title", lang: "ml" }, s.title),
-    ...(s.englishTitle ? [h("p", { className: "reader-eng" }, s.englishTitle)] : []),
-    ...(credits.length
-      ? [h("div", { className: "credits-row" }, ...credits.map(c => h("span", { className: "credit-pill" }, c)))]
-      : [])
-  );
-
   const dock = h("div", { className: "reader-dock", role: "toolbar", "aria-label": "Lyrics controls" },
     h("div", { className: "reader-dock-inner" },
-      h("div", { className: "segmented" }, btnMl, ...(hasMg ? [btnMg] : [])),
+      h("div", { className: "segmented" },
+        ...(hasLyrics ? [btnMl] : []),
+        ...(hasMg ? [btnMg] : [])
+      ),
       h("div", { className: "dock-group" },
         h("button", {
           type: "button",
@@ -2145,22 +2327,7 @@ function showSong(s) {
           }
         }, "A+")
       ),
-      h("div", { className: "dock-group" },
-        h("button", {
-          type: "button",
-          className: "dock-btn",
-          disabled: !prevSong,
-          "aria-label": "Previous carol",
-          onclick: () => { if (prevSong) location.hash = "#song-" + prevSong.id; }
-        }, svg(ICONS.back)),
-        h("button", {
-          type: "button",
-          className: "dock-btn",
-          disabled: !nextSong,
-          "aria-label": "Next carol",
-          onclick: () => { if (nextSong) location.hash = "#song-" + nextSong.id; }
-        }, svg(ICONS.next))
-      )
+      navButtons
     )
   );
 
@@ -2216,7 +2383,7 @@ function showAbout(animate = true) {
     h("section", { className: "info-card" },
       h("h3", { className: "card-heading" }, "Using the App"),
       h("div", { className: "feature-grid" },
-        feature(ICONS.book, "Christmas Carol Songbook", "Search carols by Malayalam title, English title, number, or singer, and star favorites for quick access."),
+        feature(ICONS.book, "Christmas Carol Songbook", "Search carols by Malayalam title, English title, number, or artist, and star favorites for quick access."),
         feature(ICONS.lang, "Malayalam & Manglish Scripts", "Switch between Malayalam and Manglish inside the lyrics reader anytime without losing your place."),
         feature(ICONS.bulb, "Built for Night Carol Rounds", "Dark Christmas theme with warm candlelight text, adjustable lyric size, and screen-awake support.")
       )
@@ -2255,7 +2422,7 @@ function resizeSnow() {
 }
 
 function tickSnow() {
-  if (!snowEnabled || reducedMotion.matches || document.hidden) {
+  if (reducedMotion.matches || document.hidden) {
     snowRaf = null;
     return;
   }
@@ -2277,7 +2444,7 @@ function tickSnow() {
 }
 
 function updateSnowLoop() {
-  if (snowEnabled && !reducedMotion.matches && !document.hidden) {
+  if (!reducedMotion.matches && !document.hidden) {
     if (!snowRaf) snowRaf = requestAnimationFrame(tickSnow);
   } else {
     if (snowRaf) { cancelAnimationFrame(snowRaf); snowRaf = null; }
