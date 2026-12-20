@@ -1,0 +1,17 @@
+{
+  "name": "Carol Petti · കരോൾ പെട്ടി",
+  "short_name": "Carol Petti",
+  "description": "Christmas carol lyrics in Malayalam and Manglish for Kalathattu Granthasala.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07110D",
+  "theme_color": "#07110D",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

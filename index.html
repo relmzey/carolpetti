@@ -3,82 +3,1424 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Carol Petti</title>
+<title>Carol Petti · കരോൾ പെട്ടി</title>
 <meta name="description" content="Christmas carol lyrics in Malayalam and Manglish for Kalathattu Granthasala.">
-<meta name="theme-color" content="#121A3C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#07110D">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Lora:wght@400;600&family=Noto+Serif+Malayalam:wght@400;700&family=Anek+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Lora:wght@400;600&family=Noto+Serif+Malayalam:wght@400;600;700&family=Anek+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--night:#121A3C;--night2:#1C2656;--paper:#F6E7B4;--lantern:#F0A93B;--frost:#C9D6F0;--red:#C4414A}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:radial-gradient(60% 320px at 50% 90px,rgba(240,169,59,.18),transparent 70%),var(--night);background-repeat:no-repeat;color:var(--frost);font:1rem/1.6 "Anek Malayalam",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.wrap{max-width:640px;margin:0 auto;padding:0 20px}
-header{text-align:center;padding-top:8px}
-header svg{width:96px;height:106px;display:block;margin:0 auto}
-.glow{transform-origin:50px 62px;animation:pulse 3.2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.55}}
-.closed .glow{animation:none;opacity:.08}.closed .star{fill:#5b648c}.closed .core{fill:#8a93b8}
-h1{font:400 clamp(2.6rem,13vw,4.2rem)/1 "Yeseva One",serif;color:var(--paper);margin:6px 0 4px}
-.sub{margin:0 0 24px;font-size:1.15rem;color:var(--lantern);font-family:"Noto Serif Malayalam",serif}
-a{color:var(--lantern)}
-:focus-visible{outline:3px solid var(--lantern);outline-offset:2px;border-radius:4px}
-input[type=search]{width:100%;font:inherit;color:var(--paper);background:var(--night2);border:1px solid rgba(201,214,240,.25);border-radius:10px;padding:12px 14px;margin-bottom:8px}
-input::placeholder{color:#8f9cc4}
-ul{list-style:none;margin:0;padding:0}
-li a{display:block;min-height:56px;padding:12px 4px;text-decoration:none;color:inherit;border-bottom:1px solid rgba(201,214,240,.15)}
-li a:hover .t{color:var(--lantern)}
-.t{display:block;font:700 1.15rem/1.5 "Noto Serif Malayalam",serif;color:var(--paper)}
-.e{display:block;font-size:.95rem}
-.note{text-align:center;padding:40px 0}
-.back{display:inline-block;margin:0 0 14px;text-decoration:none;font-weight:600}
-h2{font:700 1.5rem/1.5 "Noto Serif Malayalam",serif;color:var(--paper);margin:0}
-.eng{margin:0;font-family:"Lora",serif;font-size:1.05rem}
-.by{margin:8px 0 0;font-size:.9rem;opacity:.85}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0;position:sticky;top:0;background:var(--night);padding:10px 0;border-bottom:1px solid rgba(201,214,240,.15)}
-.bar .sp{flex:1}
-button{font:inherit;font-weight:600;color:var(--frost);background:transparent;border:1px solid rgba(201,214,240,.35);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
-button[aria-pressed=true]{background:var(--lantern);border-color:var(--lantern);color:var(--night)}
-.lyrics{white-space:pre-wrap;color:var(--paper);padding-bottom:32px;overflow-wrap:anywhere}
-.lyrics.ml{font-family:"Noto Serif Malayalam",serif;line-height:1.95}
-.lyrics.en{font-family:"Lora",serif;line-height:1.7}
-.msg{padding:8px 0 24px;text-align:center}
-.msg div{padding:18px 0;border-bottom:1px solid rgba(201,214,240,.15)}
-.msg p{margin:0 0 6px}
-.msg .big{font-size:1.25rem;font-weight:700;color:var(--paper)}
-.msg .ml{font-family:"Noto Serif Malayalam",serif}
-.msg .en{font-family:"Lora",serif}
-#about{margin-top:36px;padding:20px 0 36px;border-top:1px solid rgba(201,214,240,.25)}
-#about h3{margin:0 0 8px;font:400 1.3rem "Yeseva One",serif;color:var(--paper)}
-#about p{margin:0 0 8px}
-@media (prefers-reduced-motion:reduce){.glow{animation:none}}
+:root {
+  color-scheme: dark;
+  --bg-deep: #07110D;
+  --bg-elevated: #0C1A14;
+  --bg-card: #11231B;
+  --bg-card-2: #162C22;
+  --bg-glass: rgba(9, 21, 16, 0.86);
+  --border: rgba(215, 234, 223, 0.11);
+  --border-strong: rgba(215, 234, 223, 0.22);
+  --border-gold: rgba(242, 184, 75, 0.42);
+
+  --text-primary: #F9F2E1;
+  --text-secondary: #B4C8BD;
+  --text-muted: #7F988B;
+
+  --gold: #F2B84B;
+  --gold-bright: #FFD782;
+  --gold-soft: rgba(242, 184, 75, 0.15);
+  --crimson: #C93B4B;
+  --crimson-bright: #E55B6A;
+  --crimson-soft: rgba(201, 59, 75, 0.18);
+  --pine: #1E4C39;
+  --emerald: #3CA374;
+
+  --sidebar-w: 276px;
+  --topbar-h: 62px;
+  --bottombar-h: 68px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+}
+
+* { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg-deep);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(65% 420px at 50% -40px, rgba(242, 184, 75, 0.13), transparent 72%),
+    radial-gradient(50% 380px at 0% 25%, rgba(30, 76, 57, 0.28), transparent 70%),
+    radial-gradient(45% 360px at 100% 85%, rgba(201, 59, 75, 0.12), transparent 72%),
+    var(--bg-deep);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font: 1rem/1.6 "Anek Malayalam", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+  transition: opacity 0.4s ease;
+}
+
+body.closed #snow { opacity: 0.22; }
+
+a { color: var(--gold); text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* App Shell */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100dvh;
+}
+
+/* Desktop Sidebar */
+.sidebar {
+  display: none;
+}
+
+/* Workspace */
+.workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* Decorative Christmas String Lights */
+.lights-strip {
+  position: relative;
+  height: 22px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-around;
+  padding: 0 12px;
+  background: linear-gradient(180deg, rgba(12, 26, 20, 0.95), rgba(12, 26, 20, 0.45));
+  border-bottom: 1px solid rgba(242, 184, 75, 0.08);
+  flex-shrink: 0;
+}
+
+.lights-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 14px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.bulb {
+  position: relative;
+  width: 8px;
+  height: 11px;
+  margin-top: 5px;
+  border-radius: 50% 50% 60% 60%;
+  background: var(--bulb-color, var(--gold));
+  box-shadow: 0 0 10px 2px var(--bulb-glow, rgba(242, 184, 75, 0.65));
+  animation: twinkle 3.2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 2px 2px 0 0;
+  background: #365748;
+}
+
+.bulb.b-gold { --bulb-color: #FFD272; --bulb-glow: rgba(255, 210, 114, 0.72); }
+.bulb.b-red { --bulb-color: #E35362; --bulb-glow: rgba(227, 83, 98, 0.7); }
+.bulb.b-green { --bulb-color: #55C28E; --bulb-glow: rgba(85, 194, 142, 0.65); }
+.bulb.b-warm { --bulb-color: #FFF0C2; --bulb-glow: rgba(255, 240, 194, 0.65); }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.95; transform: scale(1); }
+  50% { opacity: 0.42; transform: scale(0.92); }
+}
+
+body.closed .bulb {
+  animation: none;
+  opacity: 0.2;
+  box-shadow: none;
+}
+
+/* Sticky Top App Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: var(--topbar-h);
+  padding: env(safe-area-inset-top) 16px 0;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-inner {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  min-height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #163327, #0C1C15);
+  border: 1px solid var(--border-gold);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.topbar-titles { min-width: 0; }
+.topbar-title {
+  margin: 0;
+  font: 400 1.25rem/1.15 "Yeseva One", serif;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--gold);
+  font-family: "Noto Serif Malayalam", serif;
+  line-height: 1.2;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.icon-btn:active { transform: scale(0.96); }
+
+.icon-btn[aria-pressed="true"] {
+  background: var(--gold-soft);
+  border-color: var(--border-gold);
+  color: var(--gold-bright);
+}
+
+.icon-btn.fav-active,
+.fav-btn[aria-pressed="true"] {
+  background: var(--crimson-soft);
+  border-color: rgba(229, 91, 106, 0.45);
+  color: var(--crimson-bright);
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px 0 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+  transition: background 0.16s ease, border-color 0.16s ease;
+}
+
+.back-btn:hover {
+  background: rgba(242, 184, 75, 0.12);
+  border-color: var(--border-gold);
+  color: var(--gold-bright);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: rgba(17, 35, 27, 0.85);
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.status-pill.open {
+  border-color: rgba(60, 163, 116, 0.42);
+  background: rgba(30, 76, 57, 0.42);
+  color: #B4EBD0;
+}
+
+.status-pill.open .status-dot {
+  background: #4ADE80;
+  box-shadow: 0 0 8px #4ADE80;
+}
+
+.status-pill.closed {
+  border-color: rgba(201, 59, 75, 0.35);
+  background: rgba(201, 59, 75, 0.14);
+  color: #F4B3BA;
+}
+
+.status-pill.closed .status-dot { background: var(--crimson-bright); }
+
+/* Main Screen Host */
+.screen-host {
+  flex: 1;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 18px 16px calc(var(--bottombar-h) + env(safe-area-inset-bottom) + 28px);
+}
+
+body.in-song .screen-host {
+  padding-bottom: calc(120px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 440px) {
+  .reader-dock { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .seg-btn { min-height: 36px; padding: 5px 11px; font-size: 0.84rem; }
+  .dock-btn { min-width: 36px; min-height: 36px; padding: 0 9px; }
+  .size-readout { min-width: 40px; font-size: 0.74rem; }
+}
+
+.screen-anim {
+  animation: screenIn 0.2s ease-out;
+}
+
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Star Logo Animation */
+.star-glow {
+  transform-origin: 50px 60px;
+  animation: starPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes starPulse {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.95); }
+}
+
+body.closed .star-glow { animation: none; opacity: 0.1; }
+body.closed .star-body { fill: #5D7066; }
+body.closed .star-core { fill: #9DB0A6; }
+
+/* Hero Banner on Carols Screen */
+.carols-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 18px 18px 16px;
+  margin-bottom: 16px;
+  background:
+    radial-gradient(circle at 92% 18%, rgba(242, 184, 75, 0.18), transparent 46%),
+    radial-gradient(circle at 12% 95%, rgba(201, 59, 75, 0.16), transparent 50%),
+    linear-gradient(135deg, #132A20 0%, #0D1C16 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.hero-heading {
+  margin: 0;
+  font: 700 1.32rem/1.35 "Noto Serif Malayalam", serif;
+  color: var(--text-primary);
+}
+
+.hero-sub {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.hero-star-box {
+  width: 68px;
+  height: 74px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.resume-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, rgba(242, 184, 75, 0.12), rgba(201, 59, 75, 0.10));
+  border: 1px solid var(--border-gold);
+  color: var(--text-primary);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.resume-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+}
+
+.resume-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.resume-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+}
+
+.resume-title {
+  font: 600 0.98rem/1.35 "Noto Serif Malayalam", serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Search & Filter Toolbar */
+.controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+  display: flex;
+}
+
+input[type="search"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 44px 11px 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+input[type="search"]::placeholder { color: var(--text-muted); }
+input[type="search"]:focus {
+  outline: none;
+  background: var(--bg-card-2);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(242, 184, 75, 0.16);
+}
+
+input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+.clear-search {
+  position: absolute;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+}
+
+.clear-search:hover { background: rgba(255, 255, 255, 0.12); color: var(--text-primary); }
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.chip[aria-pressed="true"] {
+  background: linear-gradient(135deg, rgba(242, 184, 75, 0.22), rgba(201, 59, 75, 0.16));
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.result-count {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Song Card List */
+.song-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.song-card {
+  display: flex;
+  align-items: stretch;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.song-card:hover {
+  transform: translateY(-1px);
+  background: var(--bg-card-2);
+  border-color: var(--border-gold);
+}
+
+.song-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 10px 13px 14px;
+  color: inherit;
+}
+
+.song-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(242, 184, 75, 0.18), rgba(201, 59, 75, 0.16));
+  border: 1px solid rgba(242, 184, 75, 0.28);
+  color: var(--gold-bright);
+  font-weight: 700;
+  font-size: 0.92rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.song-info { min-width: 0; flex: 1; }
+
+.song-title {
+  display: block;
+  font: 700 1.08rem/1.4 "Noto Serif Malayalam", serif;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.song-card:hover .song-title { color: var(--gold-bright); }
+
+.song-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.song-eng {
+  font-family: "Lora", serif;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.song-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(30, 76, 57, 0.55);
+  border: 1px solid rgba(85, 194, 142, 0.25);
+  color: #A7DFC2;
+}
+
+.fav-btn {
+  width: 48px;
+  flex-shrink: 0;
+  border: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  background: transparent;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fav-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--gold);
+}
+
+.song-chevron {
+  color: var(--text-muted);
+  padding-right: 4px;
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Song Reader Screen */
+.reader-header-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  margin-bottom: 16px;
+  background:
+    radial-gradient(circle at 95% 15%, rgba(242, 184, 75, 0.16), transparent 45%),
+    radial-gradient(circle at 5% 100%, rgba(201, 59, 75, 0.15), transparent 50%),
+    var(--bg-card);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow);
+}
+
+.reader-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.carol-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--gold-soft);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-bright);
+}
+
+.reader-title {
+  margin: 0;
+  font: 700 clamp(1.38rem, 4.5vw, 1.85rem)/1.4 "Noto Serif Malayalam", serif;
+  color: var(--text-primary);
+}
+
+.reader-eng {
+  margin: 4px 0 0;
+  font-family: "Lora", serif;
+  font-size: 1.05rem;
+  color: var(--gold);
+}
+
+.credits-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.credit-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.lyrics-card {
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+  background: linear-gradient(180deg, rgba(17, 35, 27, 0.94), rgba(12, 26, 20, 0.96));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.lyrics {
+  white-space: pre-wrap;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.lyrics.ml {
+  font-family: "Noto Serif Malayalam", serif;
+  line-height: 1.95;
+}
+
+.lyrics.en {
+  font-family: "Lora", serif;
+  line-height: 1.72;
+}
+
+/* Reader Dock */
+.reader-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--border-gold);
+}
+
+.reader-dock-inner {
+  max-width: 740px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid var(--border);
+}
+
+.seg-btn {
+  min-height: 38px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--gold);
+  color: #161209;
+  box-shadow: 0 2px 10px rgba(242, 184, 75, 0.32);
+}
+
+.dock-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dock-btn {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 11px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.dock-btn:hover:not(:disabled) {
+  background: rgba(242, 184, 75, 0.14);
+  border-color: var(--border-gold);
+}
+
+.dock-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.size-readout {
+  min-width: 46px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  padding: 6px 4px;
+}
+
+/* About Screen */
+.about-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 28px 20px 24px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(242, 184, 75, 0.20), transparent 62%),
+    radial-gradient(circle at 10% 95%, rgba(201, 59, 75, 0.15), transparent 48%),
+    linear-gradient(165deg, #132B20 0%, #0C1B15 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow);
+}
+
+.about-star-wrap {
+  width: 92px;
+  height: 100px;
+  margin: 0 auto 6px;
+}
+
+.about-title {
+  margin: 0;
+  font: 400 clamp(2rem, 7vw, 2.75rem)/1.1 "Yeseva One", serif;
+  color: var(--text-primary);
+}
+
+.about-ml-title {
+  margin: 4px 0 12px;
+  font: 700 1.15rem/1.4 "Noto Serif Malayalam", serif;
+  color: var(--gold);
+}
+
+.library-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(201, 59, 75, 0.18);
+  border: 1px solid rgba(229, 91, 106, 0.36);
+  color: #FFDCE0;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.info-card {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font: 400 1.25rem/1.25 "Yeseva One", serif;
+  color: var(--gold-bright);
+}
+
+.lang-block {
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  background: rgba(7, 17, 13, 0.55);
+  border: 1px solid rgba(215, 234, 223, 0.08);
+}
+
+.lang-block + .lang-block { margin-top: 10px; }
+
+.lang-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.lang-block p {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.lang-block p.ml {
+  font-family: "Noto Serif Malayalam", serif;
+  line-height: 1.75;
+}
+
+.lang-block p.en {
+  font-family: "Lora", serif;
+}
+
+.feature-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(7, 17, 13, 0.45);
+  border: 1px solid rgba(215, 234, 223, 0.08);
+}
+
+.feature-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--gold-soft);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-bright);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.feature-item h4 {
+  margin: 0 0 2px;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.feature-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.about-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Primary & Secondary Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, #F4C059, #D99226);
+  color: #1A1306;
+  font-weight: 700;
+  font-size: 0.96rem;
+  box-shadow: 0 6px 20px rgba(242, 184, 75, 0.28);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-gold);
+  background: rgba(242, 184, 75, 0.12);
+}
+
+/* Closed / Error / Empty / Skeleton Cards */
+.state-card {
+  text-align: center;
+  padding: 28px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.state-card .msg-block {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(215, 234, 223, 0.1);
+}
+
+.state-card .msg-block:last-of-type { border-bottom: none; }
+.state-card .big {
+  margin: 0 0 6px;
+  font-size: 1.16rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.state-card .small {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.state-card .ml { font-family: "Noto Serif Malayalam", serif; }
+.state-card .en { font-family: "Lora", serif; }
+.state-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.skeleton-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.skeleton-card {
+  height: 74px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-2) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  border: 1px solid var(--border);
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Mobile Bottom Tab Bar */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  height: calc(var(--bottombar-h) + env(safe-area-inset-bottom));
+  padding: 6px 16px calc(6px + env(safe-area-inset-bottom));
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+body.in-song .bottom-nav { display: none; }
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 14px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.tab-item[aria-current="page"] {
+  background: linear-gradient(135deg, rgba(242, 184, 75, 0.18), rgba(201, 59, 75, 0.14));
+  color: var(--gold-bright);
+  border: 1px solid rgba(242, 184, 75, 0.28);
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--bottombar-h) + env(safe-area-inset-bottom) + 18px);
+  transform: translate(-50%, 16px);
+  z-index: 50;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #173327;
+  border: 1px solid var(--border-gold);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+body.in-song .toast {
+  bottom: calc(114px + env(safe-area-inset-bottom));
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Desktop Application Layout */
+@media (min-width: 840px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 16px;
+    background: rgba(10, 23, 18, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-right: 1px solid var(--border);
+  }
+
+  .brand-card {
+    padding: 18px 14px 16px;
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(circle at 50% 10%, rgba(242, 184, 75, 0.16), transparent 65%),
+      linear-gradient(160deg, #13291F, #0B1913);
+    border: 1px solid var(--border-gold);
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .brand-star {
+    width: 72px;
+    height: 78px;
+    margin: 0 auto 4px;
+  }
+
+  .brand-name {
+    margin: 0;
+    font: 400 1.65rem/1.1 "Yeseva One", serif;
+    color: var(--text-primary);
+  }
+
+  .brand-ml {
+    margin: 3px 0 10px;
+    font: 700 0.98rem/1.3 "Noto Serif Malayalam", serif;
+    color: var(--gold);
+  }
+
+  .side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: all 0.16s ease;
+  }
+
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+  }
+
+  .nav-item[aria-current="page"] {
+    background: linear-gradient(135deg, rgba(242, 184, 75, 0.2), rgba(201, 59, 75, 0.14));
+    border-color: var(--border-gold);
+    color: var(--gold-bright);
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-badge {
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 8px;
+  }
+
+  .side-toggle {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .side-toggle:hover {
+    border-color: var(--border-strong);
+    color: var(--text-primary);
+  }
+
+  .side-toggle[aria-pressed="true"] {
+    background: var(--gold-soft);
+    border-color: var(--border-gold);
+    color: var(--gold-bright);
+  }
+
+  .side-toggle-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .library-credit {
+    margin: 4px 0 0;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .bottom-nav { display: none; }
+  .screen-host { padding: 24px 28px 40px; }
+  body.in-song .screen-host { padding-bottom: 40px; }
+
+  .reader-dock {
+    position: sticky;
+    bottom: 16px;
+    margin-top: 18px;
+    border-radius: 18px;
+    border: 1px solid var(--border-gold);
+    box-shadow: var(--shadow);
+  }
+
+  .toast { bottom: 26px; }
+  .mobile-only { display: none !important; }
+}
+
+@media (max-width: 839px) {
+  .desktop-only { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-glow, .bulb, .skeleton-card, .screen-anim { animation: none !important; }
+  #snow { display: none; }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <svg viewBox="0 0 100 110" aria-hidden="true">
-      <defs><radialGradient id="g"><stop offset="0" stop-color="#F0A93B" stop-opacity=".9"/><stop offset="1" stop-color="#F0A93B" stop-opacity="0"/></radialGradient></defs>
-      <line x1="50" y1="0" x2="50" y2="28" stroke="#C9D6F0" stroke-opacity=".5"/>
-      <circle class="glow" cx="50" cy="62" r="46" fill="url(#g)"/>
-      <polygon class="star" fill="#F0A93B" points="50,28 55.7,48.1 74,38 63.9,56.3 84,62 63.9,67.7 74,86 55.7,75.9 50,96 44.3,75.9 26,86 36.1,67.7 16,62 36.1,56.3 26,38 44.3,48.1"/>
-      <circle class="core" cx="50" cy="62" r="9" fill="#FFF6D6"/>
-    </svg>
-    <h1>Carol Petti</h1>
-    <p class="sub">കരോൾ പെട്ടി</p>
-  </header>
+<canvas id="snow" aria-hidden="true"></canvas>
 
-  <main id="app" aria-live="polite"></main>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Application sidebar">
+    <div class="brand-card">
+      <div class="brand-star" id="sidebar-star"></div>
+      <h1 class="brand-name">Carol Petti</h1>
+      <p class="brand-ml">കരോൾ പെട്ടി</p>
+      <div class="status-pill" id="sidebar-status">
+        <span class="status-dot"></span>
+        <span>Checking…</span>
+      </div>
+    </div>
 
-  <section id="about">
-    <h3>About</h3>
-    <p>Carol Petti is a carol song book made for the library Kalathattu Granthasala.</p>
-    <p lang="ml">കളത്തട്ട് ഗ്രന്ഥശാലയ്ക്കായി ഒരുക്കിയ കരോൾ ഗാനങ്ങളുടെ പെട്ടിയാണ് കരോൾ പെട്ടി.</p>
-    <p>Kalathattu Granthasala library-kkaayi orukkiya carol gaanangalude pettiyaanu Carol Petti.</p>
-  </section>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a href="#carols" class="nav-item" data-nav="carols">
+        <span class="nav-left">
+          <span class="nav-ico" data-ico="carols"></span>
+          <span>Carols</span>
+        </span>
+        <span class="nav-badge" id="carol-count-badge">–</span>
+      </a>
+      <a href="#about" class="nav-item" data-nav="about">
+        <span class="nav-left">
+          <span class="nav-ico" data-ico="about"></span>
+          <span>About</span>
+        </span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button type="button" class="side-toggle" id="snow-toggle-side" aria-pressed="true">
+        <span class="side-toggle-left">
+          <span data-ico="snow"></span>
+          <span>Snowfall</span>
+        </span>
+        <span class="toggle-state">On</span>
+      </button>
+      <button type="button" class="side-toggle" id="awake-toggle-side" aria-pressed="false" hidden>
+        <span class="side-toggle-left">
+          <span data-ico="bulb"></span>
+          <span>Keep Screen On</span>
+        </span>
+        <span class="toggle-state">Off</span>
+      </button>
+      <p class="library-credit">Kalathattu Granthasala</p>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <div class="lights-strip" aria-hidden="true" id="lights-strip"></div>
+
+    <header class="topbar" id="topbar"></header>
+
+    <main id="app" class="screen-host" aria-live="polite"></main>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Primary tabs">
+      <a href="#carols" class="tab-item" data-nav="carols">
+        <span data-ico="carols"></span>
+        <span>Carols</span>
+      </a>
+      <a href="#about" class="tab-item" data-nav="about">
+        <span data-ico="about"></span>
+        <span>About</span>
+      </a>
+    </nav>
+  </div>
 </div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 const BASE = "https://raw.githubusercontent.com/relmzey/whyyareyoulooking/refs/heads/main/";
@@ -86,16 +1428,324 @@ const STATUS_URL = BASE + "status.json";
 const SONGS_URL = BASE + "songs.js";
 
 const app = document.getElementById("app");
-let songs = [], lang = "ml", size = 1.25;
+const topbar = document.getElementById("topbar");
+const toastEl = document.getElementById("toast");
+
+const store = {
+  get(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v === null ? fallback : v;
+    } catch { return fallback; }
+  },
+  set(key, val) {
+    try { localStorage.setItem(key, val); } catch {}
+  },
+  getJson(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      return v ? JSON.parse(v) : fallback;
+    } catch { return fallback; }
+  }
+};
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let songs = [];
+let serviceState = "loading"; // "loading" | "open" | "closed" | "error"
+let lang = store.get("cp_lang", "ml") === "mg" ? "mg" : "ml";
+let size = Math.min(2.2, Math.max(0.9, parseFloat(store.get("cp_size", "1.25")) || 1.25));
+let favorites = new Set(store.getJson("cp_favs", []).map(Number).filter(Number.isFinite));
+let snowEnabled = store.get("cp_snow", reducedMotion.matches ? "0" : "1") === "1";
+let searchQuery = "";
+let filterMode = "all"; // "all" | "saved"
+const storedLastSong = parseInt(store.get("cp_last_song", ""), 10);
+let lastSongId = Number.isFinite(storedLastSong) ? storedLastSong : null;
+let listScrollY = 0;
+let activeScreen = "carols";
+let renderedScreen = "";
+let wakeLock = null;
+let awakeWanted = false;
+let toastTimer = null;
+let svgSeq = 0;
 
 function h(tag, attrs = {}, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
-    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
-    else el.setAttribute(k, v);
+    if (v === false || v === null || v === undefined) continue;
+    if (k === "className") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, String(v));
   }
-  el.append(...kids);
+  for (const kid of kids) {
+    if (kid !== null && kid !== undefined && kid !== false) el.append(kid);
+  }
   return el;
+}
+
+function svg(markup, cls = "") {
+  const span = document.createElement("span");
+  span.style.display = "inline-flex";
+  span.style.alignItems = "center";
+  span.style.justifyContent = "center";
+  if (cls) span.className = cls;
+  span.innerHTML = markup;
+  return span.firstElementChild;
+}
+
+const ICONS = {
+  carols: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+  about: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
+  snow: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>`,
+  bulb: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>`,
+  search: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+  close: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+  back: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
+  next: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`,
+  copy: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
+  check: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
+  book: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>`,
+  lang: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>`,
+  starOutline: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  starFilled: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+  miniStar: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><polygon class="star-body" fill="#F2B84B" points="12,2 14.1,8.8 20.5,5.5 17.2,11.9 23,14 17.2,16.1 20.5,22.5 14.1,19.2 12,24 9.9,19.2 3.5,22.5 6.8,16.1 1,14 6.8,11.9 3.5,5.5 9.9,8.8"/><circle class="star-core" cx="12" cy="14" r="2.6" fill="#FFF6D6"/></svg>`
+};
+
+function bethlehemStar() {
+  const gid = "starHalo-" + (++svgSeq);
+  return `<svg viewBox="0 0 100 108" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="#F2B84B" stop-opacity=".88"/><stop offset="1" stop-color="#F2B84B" stop-opacity="0"/></radialGradient></defs><line x1="50" y1="0" x2="50" y2="26" stroke="#D9E6DF" stroke-opacity=".45" stroke-width="1.8"/><circle class="star-glow" cx="50" cy="60" r="44" fill="url(#${gid})"/><circle cx="44" cy="24" r="3" fill="#C93B4B"/><circle cx="56" cy="24" r="3" fill="#C93B4B"/><circle cx="50" cy="20" r="3.2" fill="#E55B6A"/><polygon class="star-body" fill="#F2B84B" points="50,26 55.7,46.1 74,36 63.9,54.3 84,60 63.9,65.7 74,84 55.7,73.9 50,94 44.3,73.9 26,84 36.1,65.7 16,60 36.1,54.3 26,36 44.3,46.1"/><circle class="star-core" cx="50" cy="60" r="9" fill="#FFF6D6"/></svg>`;
+}
+
+function initChrome() {
+  document.getElementById("sidebar-star").innerHTML = bethlehemStar();
+  document.querySelectorAll("[data-ico]").forEach(el => {
+    const key = el.getAttribute("data-ico");
+    if (ICONS[key]) el.replaceChildren(svg(ICONS[key]));
+  });
+
+  const strip = document.getElementById("lights-strip");
+  const classes = ["b-gold", "b-red", "b-green", "b-warm"];
+  const bulbs = [];
+  for (let i = 0; i < 14; i++) {
+    const b = document.createElement("span");
+    b.className = "bulb " + classes[i % classes.length];
+    b.style.setProperty("--delay", ((i % 5) * 0.45) + "s");
+    bulbs.push(b);
+  }
+  strip.replaceChildren(
+    svg(`<svg class="lights-wire" viewBox="0 0 1200 16" preserveAspectRatio="none"><path d="M0,2 Q150,12 300,2 T600,2 T900,2 T1200,2" fill="none" stroke="#365748" stroke-width="2"/></svg>`),
+    ...bulbs
+  );
+
+  const snowBtn = document.getElementById("snow-toggle-side");
+  snowBtn.addEventListener("click", toggleSnow);
+  const awakeBtn = document.getElementById("awake-toggle-side");
+  if ("wakeLock" in navigator) {
+    awakeBtn.hidden = false;
+    awakeBtn.addEventListener("click", toggleWakeLock);
+  }
+  syncChromeToggles();
+}
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
+
+function syncChromeToggles() {
+  const snowSide = document.getElementById("snow-toggle-side");
+  if (snowSide) {
+    snowSide.setAttribute("aria-pressed", String(snowEnabled));
+    snowSide.querySelector(".toggle-state").textContent = snowEnabled ? "On" : "Off";
+  }
+  const awakeSide = document.getElementById("awake-toggle-side");
+  if (awakeSide) {
+    awakeSide.setAttribute("aria-pressed", String(awakeWanted));
+    awakeSide.querySelector(".toggle-state").textContent = awakeWanted ? "On" : "Off";
+  }
+  const snowCanvas = document.getElementById("snow");
+  if (snowCanvas) snowCanvas.style.display = snowEnabled && !reducedMotion.matches ? "block" : "none";
+}
+
+function toggleSnow() {
+  snowEnabled = !snowEnabled;
+  store.set("cp_snow", snowEnabled ? "1" : "0");
+  syncChromeToggles();
+  updateSnowLoop();
+  renderTopbar();
+  showToast(snowEnabled ? "Snowfall enabled" : "Snowfall paused");
+}
+
+async function acquireWakeLock() {
+  if (!("wakeLock" in navigator)) return false;
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+    wakeLock.addEventListener("release", () => {
+      wakeLock = null;
+      if (!awakeWanted) {
+        syncChromeToggles();
+        renderTopbar();
+      }
+    });
+    return true;
+  } catch {
+    awakeWanted = false;
+    return false;
+  }
+}
+
+async function toggleWakeLock() {
+  if (!("wakeLock" in navigator)) return;
+  if (awakeWanted) {
+    awakeWanted = false;
+    if (wakeLock) { try { await wakeLock.release(); } catch {} wakeLock = null; }
+    syncChromeToggles();
+    renderTopbar();
+    showToast("Screen sleep restored");
+  } else {
+    awakeWanted = true;
+    const ok = await acquireWakeLock();
+    syncChromeToggles();
+    renderTopbar();
+    showToast(ok ? "Screen will stay awake" : "Could not lock screen awake");
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && awakeWanted && !wakeLock) {
+    acquireWakeLock();
+  }
+  updateSnowLoop();
+});
+
+function updateServiceBadges() {
+  const countBadge = document.getElementById("carol-count-badge");
+  if (countBadge) countBadge.textContent = serviceState === "open" ? String(songs.length) : "–";
+
+  const pill = document.getElementById("sidebar-status");
+  if (!pill) return;
+  pill.className = "status-pill" + (serviceState === "open" ? " open" : serviceState === "closed" ? " closed" : "");
+  const label = serviceState === "open" ? "Service Open"
+    : serviceState === "closed" ? "Service Closed"
+    : serviceState === "error" ? "Offline"
+    : "Checking…";
+  pill.replaceChildren(h("span", { className: "status-dot" }), h("span", {}, label));
+}
+
+function updateNavHighlight(tab) {
+  document.querySelectorAll("[data-nav]").forEach(el => {
+    const isCurrent = el.getAttribute("data-nav") === tab;
+    if (isCurrent) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+}
+
+let currentSongObj = null;
+
+function renderTopbar() {
+  const actions = [];
+  if (activeScreen === "song" && currentSongObj) {
+    const s = currentSongObj;
+    const isFav = favorites.has(s.id);
+    const favBtn = h("button", {
+      type: "button",
+      className: "icon-btn" + (isFav ? " fav-active" : ""),
+      "aria-pressed": String(isFav),
+      "aria-label": isFav ? "Remove from saved carols" : "Save carol",
+      title: isFav ? "Saved" : "Save carol",
+      onclick: () => {
+        toggleFavorite(s.id);
+        renderTopbar();
+      }
+    }, svg(isFav ? ICONS.starFilled : ICONS.starOutline));
+
+    const copyBtn = h("button", {
+      type: "button",
+      className: "icon-btn",
+      "aria-label": "Copy lyrics",
+      title: "Copy lyrics",
+      onclick: async () => {
+        const useMg = lang === "mg" && !!s.lyricsManglish;
+        const text = [s.title, s.englishTitle, "", useMg ? s.lyricsManglish : s.lyrics].filter(Boolean).join("\n");
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.replaceChildren(svg(ICONS.check));
+          showToast("Lyrics copied");
+          setTimeout(() => copyBtn.replaceChildren(svg(ICONS.copy)), 1500);
+        } catch {
+          showToast("Could not copy lyrics");
+        }
+      }
+    }, svg(ICONS.copy));
+
+    actions.push(favBtn, copyBtn);
+    if ("wakeLock" in navigator) {
+      actions.push(h("button", {
+        type: "button",
+        className: "icon-btn mobile-only",
+        "aria-pressed": String(awakeWanted),
+        "aria-label": "Keep screen awake",
+        title: "Keep screen awake",
+        onclick: toggleWakeLock
+      }, svg(ICONS.bulb)));
+    }
+
+    topbar.replaceChildren(h("div", { className: "topbar-inner" },
+      h("a", { href: "#carols", className: "back-btn" }, svg(ICONS.back), h("span", {}, "Carols")),
+      h("div", { className: "topbar-titles", style: "flex:1" },
+        h("h2", { className: "topbar-title", style: "font-family:'Noto Serif Malayalam',serif;font-size:1.05rem;font-weight:700", lang: "ml" }, s.title),
+        h("p", { className: "topbar-sub", style: "font-family:'Anek Malayalam',sans-serif" }, "Carol #" + String(s.id).padStart(2, "0"))
+      ),
+      h("div", { className: "topbar-actions" }, ...actions)
+    ));
+    return;
+  }
+
+  const isAbout = activeScreen === "about";
+  const statusText = serviceState === "open" ? "Open" : serviceState === "closed" ? "Closed" : serviceState === "error" ? "Offline" : "Loading";
+  const statusClass = serviceState === "open" ? " open" : serviceState === "closed" ? " closed" : "";
+
+  const mobileSnowBtn = h("button", {
+    type: "button",
+    className: "icon-btn mobile-only",
+    "aria-pressed": String(snowEnabled),
+    "aria-label": "Toggle snowfall",
+    title: "Toggle snowfall",
+    onclick: toggleSnow
+  }, svg(ICONS.snow));
+
+  const titleText = isAbout ? "About Carol Petti" : "Carol Petti";
+  const subText = isAbout ? "കരോൾ പെട്ടിയെക്കുറിച്ച്" : "കരോൾ പെട്ടി · Kalathattu Granthasala";
+
+  topbar.replaceChildren(h("div", { className: "topbar-inner" },
+    h("div", { className: "topbar-brand" },
+      h("div", { className: "topbar-logo mobile-only" }, svg(ICONS.miniStar)),
+      h("div", { className: "topbar-titles" },
+        h("p", { className: "topbar-title" }, titleText),
+        h("p", { className: "topbar-sub" }, subText)
+      )
+    ),
+    h("div", { className: "topbar-actions" },
+      h("span", { className: "status-pill mobile-only" + statusClass },
+        h("span", { className: "status-dot" }),
+        h("span", {}, statusText)
+      ),
+      mobileSnowBtn,
+      ...(serviceState === "open" && !isAbout
+        ? [h("span", { className: "status-pill open desktop-only" },
+            h("span", { className: "status-dot" }),
+            h("span", {}, songs.length + " Carols Ready")
+          )]
+        : [])
+    )
+  ));
+}
+
+function toggleFavorite(id) {
+  if (favorites.has(id)) favorites.delete(id);
+  else favorites.add(id);
+  store.set("cp_favs", JSON.stringify([...favorites]));
 }
 
 async function get(url, asText) {
@@ -105,98 +1755,555 @@ async function get(url, asText) {
 }
 
 async function load() {
+  serviceState = "loading";
   document.body.classList.remove("closed");
-  app.replaceChildren(h("p", { class: "note" }, "Loading carols… പാട്ടുകൾ വരുന്നു…"));
+  updateServiceBadges();
+  route();
   try {
     const s = await get(STATUS_URL);
-    if (String(s.status).trim().toLowerCase() !== "open") return showClosed();
+    if (String(s.status).trim().toLowerCase() !== "open") {
+      serviceState = "closed";
+      document.body.classList.add("closed");
+      updateServiceBadges();
+      route();
+      return;
+    }
     // songs.js is an ES module; raw GitHub serves it as text/plain, so read it as text.
     const code = await get(SONGS_URL, true);
     songs = new Function(code.replace(/export\s+default\s+songs;?/, "") + "\nreturn songs;")();
     songs.sort((a, b) => a.id - b.id);
+    serviceState = "open";
+    updateServiceBadges();
     route();
   } catch (e) {
-    showError();
+    serviceState = "error";
+    updateServiceBadges();
+    route();
   }
 }
 
+function route() {
+  const hash = location.hash || "";
+  const prevScreen = activeScreen;
+
+  if (prevScreen === "carols" && hash.startsWith("#song-")) {
+    listScrollY = window.scrollY;
+  }
+
+  if (hash === "#about") {
+    const firstEnter = renderedScreen !== "about";
+    activeScreen = "about";
+    renderedScreen = "about";
+    currentSongObj = null;
+    document.body.classList.remove("in-song");
+    updateNavHighlight("about");
+    renderTopbar();
+    showAbout(firstEnter);
+    if (firstEnter) window.scrollTo(0, 0);
+    return;
+  }
+
+  const m = hash.match(/^#song-(\d+)$/);
+  if (m) {
+    const id = Number(m[1]);
+    if (serviceState === "open") {
+      const s = songs.find(x => x.id === id);
+      if (s) {
+        activeScreen = "song";
+        renderedScreen = "song-" + s.id;
+        currentSongObj = s;
+        lastSongId = s.id;
+        store.set("cp_last_song", String(s.id));
+        document.body.classList.add("in-song");
+        updateNavHighlight("carols");
+        renderTopbar();
+        showSong(s);
+        window.scrollTo(0, 0);
+        return;
+      }
+      activeScreen = "carols";
+      renderedScreen = "not-found";
+      currentSongObj = null;
+      document.body.classList.remove("in-song");
+      updateNavHighlight("carols");
+      renderTopbar();
+      showNotFound(id);
+      window.scrollTo(0, 0);
+      return;
+    }
+  }
+
+  activeScreen = "carols";
+  currentSongObj = null;
+  document.body.classList.remove("in-song");
+  updateNavHighlight("carols");
+  renderTopbar();
+
+  if (serviceState === "loading") { renderedScreen = "loading"; showLoading(); }
+  else if (serviceState === "closed") { renderedScreen = "closed"; showClosed(); }
+  else if (serviceState === "error") { renderedScreen = "error"; showError(); }
+  else {
+    renderedScreen = "carols";
+    showList();
+    if (prevScreen === "song") {
+      requestAnimationFrame(() => window.scrollTo(0, listScrollY));
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+}
+
+function showLoading() {
+  app.replaceChildren(h("div", { className: "screen-anim" },
+    h("div", { className: "state-card" },
+      h("p", { className: "big" }, "Loading carols…"),
+      h("p", { className: "small ml", lang: "ml" }, "പാട്ടുകൾ വരുന്നു…")
+    ),
+    h("div", { className: "skeleton-list", "aria-hidden": "true" },
+      h("div", { className: "skeleton-card" }),
+      h("div", { className: "skeleton-card" }),
+      h("div", { className: "skeleton-card" }),
+      h("div", { className: "skeleton-card" })
+    )
+  ));
+}
+
 function showClosed() {
-  document.body.classList.add("closed");
   const block = (cls, lg, big, small) =>
-    h("div", { lang: lg }, h("p", { class: cls + " big" }, big), h("p", { class: cls }, small));
-  app.replaceChildren(h("section", { class: "msg" },
+    h("div", { className: "msg-block", lang: lg },
+      h("p", { className: cls + " big" }, big),
+      h("p", { className: cls + " small" }, small)
+    );
+
+  app.replaceChildren(h("section", { className: "state-card screen-anim" },
+    h("div", { style: "width:76px;height:82px;margin:0 auto 8px" }, svg(bethlehemStar())),
     block("ml", "ml", "ഈ വർഷത്തെ കരോൾ സർവീസ് അവസാനിച്ചു.",
       "അടുത്ത കരോൾ പ്രാക്ടീസിനോ കരോൾ സർവീസിനോ വെബ്സൈറ്റ് വീണ്ടും സന്ദർശിക്കൂ."),
     block("en", "en", "Ee varshathe Carol service avasaanichu.",
       "Adutha Carol practice-inO Carol service-inO website veendum sandarshikkoo."),
     block("en", "en", "This year’s carol service has ended.",
-      "Visit the website on the next carol practice or carol service.")
+      "Visit the website on the next carol practice or carol service."),
+    h("div", { className: "state-actions" },
+      h("button", { type: "button", className: "btn-secondary", onclick: load }, "Check Again"),
+      h("a", { href: "#about", className: "btn-primary" }, "About Carol Petti")
+    )
   ));
 }
 
 function showError() {
-  app.replaceChildren(h("div", { class: "note" },
-    h("p", {}, "Couldn’t load the carols. Check your internet and try again."),
-    h("p", { lang: "ml" }, "പാട്ടുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ."),
-    h("button", { onclick: load }, "Try again")));
+  app.replaceChildren(h("section", { className: "state-card screen-anim" },
+    h("p", { className: "big" }, "Couldn’t load the carols"),
+    h("p", { className: "small", style: "margin-bottom:8px" }, "Check your internet connection and try again."),
+    h("p", { className: "small ml", lang: "ml" }, "പാട്ടുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ."),
+    h("div", { className: "state-actions" },
+      h("button", { type: "button", className: "btn-primary", onclick: load }, "Try Again"),
+      h("a", { href: "#about", className: "btn-secondary" }, "About Carol Petti")
+    )
+  ));
 }
 
-function route() {
-  const m = location.hash.match(/^#song-(\d+)$/);
-  m ? showSong(+m[1]) : showList();
-  window.scrollTo(0, 0);
+function showNotFound(id) {
+  app.replaceChildren(h("section", { className: "state-card screen-anim" },
+    h("p", { className: "big" }, "Carol #" + id + " was not found"),
+    h("p", { className: "small" }, "This carol number is not in the songbook right now."),
+    h("div", { className: "state-actions" },
+      h("a", { href: "#carols", className: "btn-primary" }, "Back to Carols")
+    )
+  ));
 }
 
 function showList() {
-  const list = h("ul");
-  const draw = (q = "") => {
-    q = q.trim().toLowerCase();
-    const hits = songs.filter(s => !q || [s.title, s.englishTitle, s.artist].join(" ").toLowerCase().includes(q));
-    list.replaceChildren(...(hits.length ? hits.map(s =>
-      h("li", {}, h("a", { href: "#song-" + s.id },
-        h("span", { class: "t", lang: "ml" }, s.title),
-        h("span", { class: "e" }, s.englishTitle || "")))
-    ) : [h("li", { class: "note" }, "No carol found.")]));
-  };
-  const input = h("input", { type: "search", placeholder: "Search carols · പാട്ട് തിരയൂ", "aria-label": "Search carols",
-    oninput: e => draw(e.target.value) });
+  const known = v => v && v !== "Unknown";
+  const hero = h("section", { className: "carols-hero" },
+    h("div", {},
+      h("div", { className: "hero-kicker" }, "Christmas Carol Songbook"),
+      h("h2", { className: "hero-heading", lang: "ml" }, "കരോൾ ഗാനങ്ങൾ"),
+      h("p", { className: "hero-sub" }, songs.length + " carols in Malayalam & Manglish · Kalathattu Granthasala")
+    ),
+    h("div", { className: "hero-star-box" }, svg(bethlehemStar()))
+  );
+
+  const resumeSong = lastSongId !== null ? songs.find(s => s.id === lastSongId) : null;
+  const resumeEl = resumeSong
+    ? h("a", { href: "#song-" + resumeSong.id, className: "resume-chip" },
+        h("span", { className: "resume-meta" },
+          h("span", { className: "resume-label" }, "Continue Reading · Carol #" + String(resumeSong.id).padStart(2, "0")),
+          h("span", { className: "resume-title", lang: "ml" }, resumeSong.title)
+        ),
+        svg(ICONS.next)
+      )
+    : null;
+
+  const list = h("ul", { className: "song-list" });
+  const countLabel = h("span", { className: "result-count" });
+
+  const allChip = h("button", { type: "button", className: "chip" });
+  const savedChip = h("button", { type: "button", className: "chip" });
+
+  const clearBtn = h("button", {
+    type: "button",
+    className: "clear-search",
+    "aria-label": "Clear search",
+    hidden: !searchQuery,
+    onclick: () => {
+      searchQuery = "";
+      input.value = "";
+      clearBtn.hidden = true;
+      draw();
+      input.focus();
+    }
+  }, svg(ICONS.close));
+
+  const input = h("input", {
+    type: "search",
+    value: searchQuery,
+    placeholder: "Search carols · പാട്ട് തിരയൂ",
+    "aria-label": "Search carols",
+    oninput: e => {
+      searchQuery = e.target.value;
+      clearBtn.hidden = !searchQuery;
+      draw();
+    }
+  });
+
+  function updateChips() {
+    const savedCount = songs.filter(s => favorites.has(s.id)).length;
+    allChip.textContent = "All (" + songs.length + ")";
+    allChip.setAttribute("aria-pressed", String(filterMode === "all"));
+    savedChip.replaceChildren(
+      svg(ICONS.starFilled),
+      h("span", {}, "Saved (" + savedCount + ")")
+    );
+    savedChip.setAttribute("aria-pressed", String(filterMode === "saved"));
+  }
+
+  allChip.onclick = () => { filterMode = "all"; draw(); };
+  savedChip.onclick = () => { filterMode = "saved"; draw(); };
+
+  function draw() {
+    updateChips();
+    const q = searchQuery.trim().toLowerCase();
+    const base = filterMode === "saved" ? songs.filter(s => favorites.has(s.id)) : songs;
+    const hits = base.filter(s =>
+      !q || [s.id, s.title, s.englishTitle, s.artist, s.composer].join(" ").toLowerCase().includes(q)
+    );
+
+    countLabel.textContent = hits.length + (hits.length === 1 ? " carol" : " carols");
+
+    if (!hits.length) {
+      const isSavedEmpty = filterMode === "saved" && !q;
+      list.replaceChildren(h("li", { className: "state-card" },
+        h("p", { className: "big" }, isSavedEmpty ? "No saved carols yet" : "No carol found"),
+        h("p", { className: "small" }, isSavedEmpty
+          ? "Tap the star on any carol to save it here for quick access."
+          : "Try searching with another Malayalam or English keyword."),
+        h("div", { className: "state-actions" },
+          h("button", {
+            type: "button",
+            className: "btn-secondary",
+            onclick: () => {
+              if (isSavedEmpty) { filterMode = "all"; }
+              else { searchQuery = ""; input.value = ""; clearBtn.hidden = true; }
+              draw();
+            }
+          }, isSavedEmpty ? "Show All Carols" : "Clear Search")
+        )
+      ));
+      return;
+    }
+
+    list.replaceChildren(...hits.map(s => {
+      const isFav = favorites.has(s.id);
+      const favBtn = h("button", {
+        type: "button",
+        className: "fav-btn",
+        "aria-pressed": String(isFav),
+        "aria-label": (isFav ? "Unsave " : "Save ") + (s.englishTitle || s.title),
+        onclick: () => {
+          toggleFavorite(s.id);
+          draw();
+        }
+      }, svg(isFav ? ICONS.starFilled : ICONS.starOutline));
+
+      const metaKids = [];
+      if (s.englishTitle) metaKids.push(h("span", { className: "song-eng" }, s.englishTitle));
+      if (known(s.artist)) metaKids.push(h("span", { className: "song-badge" }, s.artist));
+      if (s.lyricsManglish) metaKids.push(h("span", { className: "song-badge" }, "Manglish"));
+
+      return h("li", { className: "song-card" },
+        h("a", { className: "song-link", href: "#song-" + s.id },
+          h("span", { className: "song-num" }, String(s.id).padStart(2, "0")),
+          h("span", { className: "song-info" },
+            h("span", { className: "song-title", lang: "ml" }, s.title),
+            ...(metaKids.length ? [h("span", { className: "song-meta" }, ...metaKids)] : [])
+          ),
+          h("span", { className: "song-chevron" }, svg(ICONS.next))
+        ),
+        favBtn
+      );
+    }));
+  }
+
   draw();
-  app.replaceChildren(input, list);
+
+  app.replaceChildren(h("div", { className: "screen-anim" },
+    hero,
+    ...(resumeEl ? [resumeEl] : []),
+    h("div", { className: "controls-bar" },
+      h("div", { className: "search-wrap" },
+        h("span", { className: "search-icon" }, svg(ICONS.search)),
+        input,
+        clearBtn
+      ),
+      h("div", { className: "filter-row" },
+        h("div", { className: "chip-group" }, allChip, savedChip),
+        countLabel
+      )
+    ),
+    list
+  ));
 }
 
-function showSong(id) {
-  const s = songs.find(x => x.id === id);
-  if (!s) return showList();
+function showSong(s) {
   const hasMg = !!s.lyricsManglish;
-  const lyr = h("div", { class: "lyrics" });
-  const btns = {
-    ml: h("button", { onclick: () => { lang = "ml"; paint(); } }, "മലയാളം"),
-    mg: h("button", { onclick: () => { lang = "mg"; paint(); } }, "Manglish")
-  };
+  const known = v => v && v !== "Unknown";
+  const credits = [
+    known(s.artist) && "Sung by " + s.artist,
+    known(s.composer) && "Music: " + s.composer
+  ].filter(Boolean);
+
+  const idx = songs.findIndex(x => x.id === s.id);
+  const prevSong = idx > 0 ? songs[idx - 1] : null;
+  const nextSong = idx >= 0 && idx < songs.length - 1 ? songs[idx + 1] : null;
+
+  const lyr = h("pre", { className: "lyrics" });
+  const btnMl = h("button", {
+    type: "button",
+    className: "seg-btn",
+    onclick: () => { lang = "ml"; store.set("cp_lang", "ml"); paint(); }
+  }, "മലയാളം");
+  const btnMg = h("button", {
+    type: "button",
+    className: "seg-btn",
+    onclick: () => { lang = "mg"; store.set("cp_lang", "mg"); paint(); }
+  }, "Manglish");
+  const sizeLabel = h("button", {
+    type: "button",
+    className: "size-readout",
+    title: "Reset text size",
+    "aria-label": "Reset text size",
+    onclick: () => { size = 1.25; store.set("cp_size", String(size)); paint(); }
+  });
+
   function paint() {
     const mg = lang === "mg" && hasMg;
     lyr.className = "lyrics " + (mg ? "en" : "ml");
     lyr.textContent = mg ? s.lyricsManglish : s.lyrics;
     lyr.style.fontSize = size + "rem";
-    btns.ml.setAttribute("aria-pressed", String(!mg));
-    btns.mg.setAttribute("aria-pressed", String(mg));
+    btnMl.setAttribute("aria-pressed", String(!mg));
+    btnMg.setAttribute("aria-pressed", String(mg));
+    sizeLabel.textContent = Math.round((size / 1.25) * 100) + "%";
   }
-  const known = v => v && v !== "Unknown";
-  const credits = [known(s.artist) && "Sung by " + s.artist, known(s.composer) && "Music: " + s.composer].filter(Boolean);
-  const bar = h("div", { class: "bar" },
-    btns.ml, ...(hasMg ? [btns.mg] : []), h("span", { class: "sp" }),
-    h("button", { "aria-label": "Smaller text", onclick: () => { size = Math.max(.9, size - .15); paint(); } }, "A−"),
-    h("button", { "aria-label": "Larger text", onclick: () => { size = Math.min(2.2, size + .15); paint(); } }, "A+"));
+
   paint();
-  app.replaceChildren(
-    h("a", { class: "back", href: "#" }, "← All carols"),
-    h("h2", { lang: "ml" }, s.title),
-    h("p", { class: "eng" }, s.englishTitle || ""),
-    ...credits.map(c => h("p", { class: "by" }, c)),
-    bar, lyr);
+
+  const headerCard = h("section", { className: "reader-header-card" },
+    h("div", { className: "reader-badge-row" },
+      h("span", { className: "carol-pill" }, "Carol #" + String(s.id).padStart(2, "0") + " · " + (idx + 1) + " of " + songs.length),
+      hasMg ? h("span", { className: "song-badge" }, "ML + Manglish") : null
+    ),
+    h("h2", { className: "reader-title", lang: "ml" }, s.title),
+    ...(s.englishTitle ? [h("p", { className: "reader-eng" }, s.englishTitle)] : []),
+    ...(credits.length
+      ? [h("div", { className: "credits-row" }, ...credits.map(c => h("span", { className: "credit-pill" }, c)))]
+      : [])
+  );
+
+  const dock = h("div", { className: "reader-dock", role: "toolbar", "aria-label": "Lyrics controls" },
+    h("div", { className: "reader-dock-inner" },
+      h("div", { className: "segmented" }, btnMl, ...(hasMg ? [btnMg] : [])),
+      h("div", { className: "dock-group" },
+        h("button", {
+          type: "button",
+          className: "dock-btn",
+          "aria-label": "Smaller text",
+          onclick: () => {
+            size = Math.max(0.9, +(size - 0.15).toFixed(2));
+            store.set("cp_size", String(size));
+            paint();
+          }
+        }, "A−"),
+        sizeLabel,
+        h("button", {
+          type: "button",
+          className: "dock-btn",
+          "aria-label": "Larger text",
+          onclick: () => {
+            size = Math.min(2.2, +(size + 0.15).toFixed(2));
+            store.set("cp_size", String(size));
+            paint();
+          }
+        }, "A+")
+      ),
+      h("div", { className: "dock-group" },
+        h("button", {
+          type: "button",
+          className: "dock-btn",
+          disabled: !prevSong,
+          "aria-label": "Previous carol",
+          onclick: () => { if (prevSong) location.hash = "#song-" + prevSong.id; }
+        }, svg(ICONS.back)),
+        h("button", {
+          type: "button",
+          className: "dock-btn",
+          disabled: !nextSong,
+          "aria-label": "Next carol",
+          onclick: () => { if (nextSong) location.hash = "#song-" + nextSong.id; }
+        }, svg(ICONS.next))
+      )
+    )
+  );
+
+  app.replaceChildren(h("div", { className: "screen-anim" },
+    headerCard,
+    h("section", { className: "lyrics-card" }, lyr),
+    dock
+  ));
 }
 
-addEventListener("hashchange", () => songs.length && route());
+function showAbout(animate = true) {
+  const statusDesc = serviceState === "open"
+    ? "Carol service is currently open (" + songs.length + " carols available)."
+    : serviceState === "closed"
+    ? "Carol service is currently closed for the season."
+    : serviceState === "error"
+    ? "Could not reach the carol catalog (offline)."
+    : "Checking current carol service status…";
+
+  const feature = (ico, title, desc) =>
+    h("div", { className: "feature-item" },
+      h("div", { className: "feature-icon" }, svg(ico)),
+      h("div", {}, h("h4", {}, title), h("p", {}, desc))
+    );
+
+  app.replaceChildren(h("div", { className: "about-stack" + (animate ? " screen-anim" : "") },
+    h("section", { className: "about-hero" },
+      h("div", { className: "about-star-wrap" }, svg(bethlehemStar())),
+      h("h2", { className: "about-title" }, "Carol Petti"),
+      h("p", { className: "about-ml-title", lang: "ml" }, "കരോൾ പെട്ടി"),
+      h("span", { className: "library-badge" }, "Kalathattu Granthasala · കളത്തട്ട് ഗ്രന്ഥശാല")
+    ),
+
+    h("section", { className: "info-card" },
+      h("h3", { className: "card-heading" }, "What This Website Is For"),
+      h("div", { className: "lang-block" },
+        h("span", { className: "lang-tag" }, "English"),
+        h("p", { className: "en" },
+          "Carol Petti is a digital Christmas carol song book made for the library Kalathattu Granthasala. It brings carol lyrics together in Malayalam and Manglish so singers can read and sing along easily during carol practice and Christmas carol service.")
+      ),
+      h("div", { className: "lang-block", lang: "ml" },
+        h("span", { className: "lang-tag" }, "മലയാളം"),
+        h("p", { className: "ml" },
+          "കളത്തട്ട് ഗ്രന്ഥശാലയ്ക്കായി ഒരുക്കിയ കരോൾ ഗാനങ്ങളുടെ പെട്ടിയാണ് കരോൾ പെട്ടി. കരോൾ പ്രാക്ടീസിലും ക്രിസ്മസ് കരോൾ സർവീസിലും പാട്ടുകൾ എളുപ്പത്തിൽ നോക്കി പാടാനായി മലയാളത്തിലും മംഗ്ലീഷിലും വരികൾ ഇതിൽ ഉൾപ്പെടുത്തിയിരിക്കുന്നു.")
+      ),
+      h("div", { className: "lang-block" },
+        h("span", { className: "lang-tag" }, "Manglish"),
+        h("p", { className: "en" },
+          "Kalathattu Granthasala library-kkaayi orukkiya carol gaanangalude pettiyaanu Carol Petti. Carol practice-ilum Christmas carol service-ilum paattukal eluppathil nokki paadaan Malayalam-ilum Manglish-ilum lyrics ithil labhyamaanu.")
+      )
+    ),
+
+    h("section", { className: "info-card" },
+      h("h3", { className: "card-heading" }, "Using the App"),
+      h("div", { className: "feature-grid" },
+        feature(ICONS.book, "Christmas Carol Songbook", "Search carols by Malayalam title, English title, number, or singer, and star favorites for quick access."),
+        feature(ICONS.lang, "Malayalam & Manglish Scripts", "Switch between Malayalam and Manglish inside the lyrics reader anytime without losing your place."),
+        feature(ICONS.bulb, "Built for Night Carol Rounds", "Dark Christmas theme with warm candlelight text, adjustable lyric size, and screen-awake support.")
+      )
+    ),
+
+    h("section", { className: "info-card about-actions" },
+      h("div", {},
+        h("strong", { style: "display:block;color:var(--text-primary)" }, "Carol Service Status"),
+        h("span", { style: "font-size:0.9rem;color:var(--text-secondary)" }, statusDesc)
+      ),
+      h("a", { href: "#carols", className: "btn-primary" }, "Open Carols →")
+    )
+  ));
+}
+
+// Gentle Christmas Snowfall Canvas
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+let flakes = [];
+let snowRaf = null;
+
+function resizeSnow() {
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  canvas.width = w;
+  canvas.height = h;
+  const count = Math.min(42, Math.max(18, Math.floor(w / 32)));
+  flakes = Array.from({ length: count }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: 1 + Math.random() * 2.2,
+    vy: 0.32 + Math.random() * 0.55,
+    vx: (Math.random() - 0.5) * 0.35,
+    a: 0.22 + Math.random() * 0.45
+  }));
+}
+
+function tickSnow() {
+  if (!snowEnabled || reducedMotion.matches || document.hidden) {
+    snowRaf = null;
+    return;
+  }
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  for (const f of flakes) {
+    f.x += f.vx;
+    f.y += f.vy;
+    if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+    if (f.x > w + 4) f.x = -4;
+    else if (f.x < -4) f.x = w + 4;
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(249, 242, 225, ${f.a})`;
+    ctx.fill();
+  }
+  snowRaf = requestAnimationFrame(tickSnow);
+}
+
+function updateSnowLoop() {
+  if (snowEnabled && !reducedMotion.matches && !document.hidden) {
+    if (!snowRaf) snowRaf = requestAnimationFrame(tickSnow);
+  } else {
+    if (snowRaf) { cancelAnimationFrame(snowRaf); snowRaf = null; }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+window.addEventListener("resize", resizeSnow);
+reducedMotion.addEventListener("change", () => {
+  syncChromeToggles();
+  updateSnowLoop();
+});
+
+addEventListener("hashchange", route);
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const tag = document.activeElement && document.activeElement.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    const search = document.querySelector("input[type='search']");
+    if (search) { e.preventDefault(); search.focus(); }
+  }
+});
+
+initChrome();
+resizeSnow();
+updateSnowLoop();
 load();
 </script>
 </body>
