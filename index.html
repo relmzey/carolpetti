@@ -52,6 +52,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   background: var(--bg-deep);
+  overflow-x: clip;
 }
 
 body {
@@ -65,7 +66,14 @@ body {
   background-attachment: fixed;
   color: var(--text-primary);
   font: 1rem/1.6 "Anek Malayalam", system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body.modal-open,
+html:has(body.modal-open) {
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
 }
 
 #snow {
@@ -801,15 +809,28 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 }
 
 .lyrics-card.image-mode {
-  padding: 14px;
+  padding: 10px;
 }
 
-.lyrics-image-scroll {
-  overflow: auto;
+.lyrics-stage {
+  position: relative;
+  overflow: hidden;
   border-radius: 14px;
-  background: rgba(7, 17, 13, 0.7);
+  background: rgba(7, 17, 13, 0.78);
   border: 1px solid var(--border);
-  text-align: center;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lyrics-stage.is-zoomed {
+  touch-action: none;
+  cursor: grab;
+}
+
+.lyrics-stage.is-dragging {
+  cursor: grabbing;
 }
 
 .lyrics-img {
@@ -817,14 +838,122 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
   width: 100%;
   max-width: none;
   height: auto;
-  margin: 0 auto;
-  border-radius: 12px;
+  transform-origin: 0 0;
+  will-change: transform;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.lyrics-img.is-anim {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lyrics-img.is-inverted {
+  filter: invert(0.92) hue-rotate(180deg) contrast(1.08);
+}
+
+.stage-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  gap: 6px;
+}
+
+.stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-gold);
+  background: rgba(7, 17, 13, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.stage-pill:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.stage-hint {
+  margin: 8px 4px 2px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 .lyrics-img-status {
-  padding: 28px 16px;
+  padding: 36px 16px;
   text-align: center;
   color: var(--text-secondary);
+}
+
+/* Fullscreen Image Viewer Modal */
+.fs-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: #050C09;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+.fs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 56px;
+  padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+  background: rgba(9, 21, 16, 0.9);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.fs-titles { min-width: 0; flex: 1; }
+.fs-title {
+  margin: 0;
+  font: 700 1rem/1.25 "Noto Serif Malayalam", serif;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fs-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--gold);
+}
+
+.fs-stage {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border-radius: 0;
+  border: none;
+  background: #050C09;
+  touch-action: none;
+}
+
+.fs-dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(9, 21, 16, 0.92);
+  border-top: 1px solid var(--border-gold);
+  flex-shrink: 0;
 }
 
 .dock-tag {
@@ -916,6 +1045,12 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .dock-btn:hover:not(:disabled) {
   background: rgba(242, 184, 75, 0.14);
   border-color: var(--border-gold);
+}
+
+.dock-btn[aria-pressed="true"] {
+  background: var(--gold-soft);
+  border-color: var(--border-gold);
+  color: var(--gold-bright);
 }
 
 .dock-btn:disabled {
@@ -1569,6 +1704,8 @@ const ICONS = {
   about: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
   bulb: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>`,
   extLink: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+  expand: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>`,
+  contrast: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor" stroke="none"/></svg>`,
   search: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
   close: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
   back: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>`,
@@ -1869,6 +2006,8 @@ async function load() {
 }
 
 function route() {
+  if (activeCleanup) { activeCleanup(); activeCleanup = null; }
+  if (!keepFullscreen) closeFullscreen();
   const hash = location.hash || "";
   const prevScreen = activeScreen;
 
@@ -2151,7 +2290,439 @@ function showList() {
   ));
 }
 
+let imgInvert = store.get("cp_img_invert", "0") === "1";
+let activeCleanup = null;
+let fullscreenModal = null;
+let keepFullscreen = false;
+
+function closeFullscreen() {
+  if (fullscreenModal) {
+    fullscreenModal.cleanup();
+    fullscreenModal.el.remove();
+    fullscreenModal = null;
+  }
+  document.body.classList.remove("modal-open");
+}
+
+function createImageReader({ imageUrl, altText, fullscreen = false, onZoomChange, onOpenFullscreen }) {
+  let zoom = 1;
+  let panX = 0;
+  let panY = 0;
+  let baseW = 0;
+  let baseH = 0;
+  let loaded = false;
+
+  const statusBox = h("div", { className: "lyrics-img-status" }, "Loading lyrics image…");
+  const imgEl = h("img", {
+    className: "lyrics-img" + (imgInvert ? " is-inverted" : ""),
+    src: imageUrl,
+    alt: altText,
+    draggable: "false",
+    hidden: true
+  });
+
+  const resetPill = h("button", {
+    type: "button",
+    className: "stage-pill",
+    hidden: true,
+    "aria-label": "Reset image zoom",
+    onclick: () => setZoom(1, null, true)
+  });
+
+  const fsPill = !fullscreen && onOpenFullscreen
+    ? h("button", {
+        type: "button",
+        className: "stage-pill",
+        "aria-label": "Open fullscreen viewer",
+        onclick: onOpenFullscreen
+      }, svg(ICONS.expand), h("span", {}, "Full"))
+    : null;
+
+  const overlay = h("div", { className: "stage-overlay" }, resetPill, fsPill);
+  const stage = h("div", { className: "lyrics-stage" + (fullscreen ? " fs-stage is-zoomed" : "") },
+    statusBox,
+    imgEl,
+    overlay
+  );
+
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+  function measure() {
+    if (!loaded || !imgEl.naturalWidth) return false;
+    const sw = stage.clientWidth;
+    const sh = stage.clientHeight;
+    if (!sw) return false;
+    if (fullscreen) {
+      if (!sh) return false;
+      const fit = Math.min(sw / imgEl.naturalWidth, sh / imgEl.naturalHeight);
+      baseW = imgEl.naturalWidth * fit;
+      baseH = imgEl.naturalHeight * fit;
+      imgEl.style.width = baseW + "px";
+      imgEl.style.height = baseH + "px";
+    } else {
+      imgEl.style.width = "100%";
+      imgEl.style.height = "auto";
+      baseW = stage.clientWidth;
+      baseH = imgEl.offsetHeight || (baseW * imgEl.naturalHeight / imgEl.naturalWidth);
+    }
+    return baseW > 0 && baseH > 0;
+  }
+
+  function clampPan() {
+    const sw = stage.clientWidth;
+    const sh = stage.clientHeight;
+    const scaledW = baseW * zoom;
+    const scaledH = baseH * zoom;
+    panX = scaledW <= sw ? (sw - scaledW) / 2 : clamp(panX, sw - scaledW, 0);
+    panY = scaledH <= sh ? (sh - scaledH) / 2 : clamp(panY, sh - scaledH, 0);
+  }
+
+  function apply(animate = false) {
+    if (!loaded) return;
+    if (animate) imgEl.classList.add("is-anim");
+    else imgEl.classList.remove("is-anim");
+    clampPan();
+    imgEl.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoom})`;
+    const zoomed = zoom > 1.01;
+    stage.classList.toggle("is-zoomed", zoomed || fullscreen);
+    resetPill.hidden = !zoomed;
+    if (zoomed) resetPill.textContent = Math.round(zoom * 100) + "% · Reset";
+    if (onZoomChange) onZoomChange(zoom);
+  }
+
+  function setZoom(nextZoom, focal, animate = false) {
+    if (!loaded) return;
+    if (!baseW) measure();
+    const oldZ = zoom;
+    const newZ = clamp(+nextZoom.toFixed(3), 1, 4);
+    const sw = stage.clientWidth;
+    const sh = stage.clientHeight;
+    const fx = focal ? focal.x : sw / 2;
+    const fy = focal ? focal.y : sh / 2;
+    if (newZ === 1) {
+      zoom = 1;
+      panX = 0;
+      panY = 0;
+    } else {
+      const ix = (fx - panX) / oldZ;
+      const iy = (fy - panY) / oldZ;
+      zoom = newZ;
+      panX = fx - ix * newZ;
+      panY = fy - iy * newZ;
+    }
+    apply(animate);
+  }
+
+  function stagePoint(clientX, clientY) {
+    const r = stage.getBoundingClientRect();
+    return { x: clientX - r.left, y: clientY - r.top };
+  }
+
+  // Mouse pan & double-click
+  let mouseDragging = false;
+  let mouseStartX = 0, mouseStartY = 0, panStartX = 0, panStartY = 0;
+
+  stage.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !loaded) return;
+    if (zoom <= 1.01 && !fullscreen) return;
+    mouseDragging = true;
+    mouseStartX = e.clientX;
+    mouseStartY = e.clientY;
+    panStartX = panX;
+    panStartY = panY;
+    stage.classList.add("is-dragging");
+    stage.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+
+  stage.addEventListener("pointermove", e => {
+    if (!mouseDragging || e.pointerType !== "mouse") return;
+    panX = panStartX + (e.clientX - mouseStartX);
+    panY = panStartY + (e.clientY - mouseStartY);
+    apply(false);
+  });
+
+  const endMouseDrag = e => {
+    if (e.pointerType !== "mouse" || !mouseDragging) return;
+    mouseDragging = false;
+    stage.classList.remove("is-dragging");
+  };
+  stage.addEventListener("pointerup", endMouseDrag);
+  stage.addEventListener("pointercancel", endMouseDrag);
+
+  stage.addEventListener("dblclick", e => {
+    if (!loaded || e.target.closest("button, a")) return;
+    const pt = stagePoint(e.clientX, e.clientY);
+    setZoom(zoom > 1.15 ? 1 : 2.2, pt, true);
+  });
+
+  stage.addEventListener("wheel", e => {
+    if (!loaded) return;
+    if (!fullscreen && !e.ctrlKey && zoom <= 1.01) return;
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.16 : 1 / 1.16;
+    setZoom(zoom * factor, stagePoint(e.clientX, e.clientY), false);
+  }, { passive: false });
+
+  // Isolated Touch pinch-zoom, 1-finger pan (when zoomed), and double-tap
+  let touchMode = "none"; // "none" | "pan" | "pinch"
+  let tStartX = 0, tStartY = 0, tPanX = 0, tPanY = 0;
+  let pinchDist0 = 0, pinchZoom0 = 1, pinchMid0 = { x: 0, y: 0 }, pinchImgPt = { x: 0, y: 0 };
+  let lastTapTime = 0, lastTapX = 0, lastTapY = 0, touchMoved = false;
+
+  const touchDist = (a, b) => Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+
+  stage.addEventListener("touchstart", e => {
+    if (!loaded || e.target.closest("button, a")) return;
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      if (!baseW) measure();
+      touchMode = "pinch";
+      touchMoved = true;
+      const [a, b] = e.touches;
+      pinchDist0 = Math.max(10, touchDist(a, b));
+      pinchZoom0 = zoom;
+      pinchMid0 = stagePoint((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+      pinchImgPt = { x: (pinchMid0.x - panX) / zoom, y: (pinchMid0.y - panY) / zoom };
+    } else if (e.touches.length === 1) {
+      const t = e.touches[0];
+      tStartX = t.clientX;
+      tStartY = t.clientY;
+      tPanX = panX;
+      tPanY = panY;
+      touchMoved = false;
+      if (zoom > 1.01 || fullscreen) {
+        e.preventDefault();
+        touchMode = "pan";
+      } else {
+        touchMode = "scroll";
+      }
+    }
+  }, { passive: false });
+
+  stage.addEventListener("touchmove", e => {
+    if (!loaded) return;
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      if (touchMode !== "pinch") {
+        const [a, b] = e.touches;
+        touchMode = "pinch";
+        pinchDist0 = Math.max(10, touchDist(a, b));
+        pinchZoom0 = zoom;
+        pinchMid0 = stagePoint((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+        pinchImgPt = { x: (pinchMid0.x - panX) / zoom, y: (pinchMid0.y - panY) / zoom };
+        return;
+      }
+      const [a, b] = e.touches;
+      const dist = touchDist(a, b);
+      const mid = stagePoint((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+      zoom = clamp(pinchZoom0 * (dist / pinchDist0), 1, 4);
+      panX = mid.x - pinchImgPt.x * zoom;
+      panY = mid.y - pinchImgPt.y * zoom;
+      apply(false);
+    } else if (e.touches.length === 1 && touchMode === "pan") {
+      e.preventDefault();
+      const t = e.touches[0];
+      if (Math.hypot(t.clientX - tStartX, t.clientY - tStartY) > 6) touchMoved = true;
+      panX = tPanX + (t.clientX - tStartX);
+      panY = tPanY + (t.clientY - tStartY);
+      apply(false);
+    } else if (e.touches.length === 1 && touchMode === "scroll") {
+      const t = e.touches[0];
+      if (Math.hypot(t.clientX - tStartX, t.clientY - tStartY) > 10) touchMoved = true;
+    }
+  }, { passive: false });
+
+  stage.addEventListener("touchend", e => {
+    if (!loaded || e.target.closest("button, a")) return;
+    if (e.touches.length === 1 && touchMode === "pinch") {
+      const t = e.touches[0];
+      tStartX = t.clientX;
+      tStartY = t.clientY;
+      tPanX = panX;
+      tPanY = panY;
+      touchMode = zoom > 1.01 || fullscreen ? "pan" : "none";
+      return;
+    }
+    if (e.touches.length === 0) {
+      if (!touchMoved && (touchMode === "pan" || touchMode === "scroll") && e.changedTouches.length) {
+        const now = Date.now();
+        const t = e.changedTouches[0];
+        if (now - lastTapTime < 300 && Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY) < 32) {
+          e.preventDefault();
+          lastTapTime = 0;
+          setZoom(zoom > 1.15 ? 1 : 2.2, stagePoint(t.clientX, t.clientY), true);
+        } else {
+          lastTapTime = now;
+          lastTapX = t.clientX;
+          lastTapY = t.clientY;
+        }
+      }
+      touchMode = "none";
+    }
+  }, { passive: false });
+
+  const blockSafariGesture = e => e.preventDefault();
+  stage.addEventListener("gesturestart", blockSafariGesture, { passive: false });
+  stage.addEventListener("gesturechange", blockSafariGesture, { passive: false });
+  stage.addEventListener("gestureend", blockSafariGesture, { passive: false });
+
+  const onResize = () => {
+    if (!loaded) return;
+    if (measure()) apply(false);
+  };
+
+  let ro = null;
+  if ("ResizeObserver" in window) {
+    ro = new ResizeObserver(onResize);
+    ro.observe(stage);
+  }
+  window.addEventListener("resize", onResize);
+
+  imgEl.onload = () => {
+    loaded = true;
+    statusBox.hidden = true;
+    imgEl.hidden = false;
+    requestAnimationFrame(() => {
+      measure();
+      apply(false);
+    });
+  };
+
+  imgEl.onerror = () => {
+    loaded = false;
+    imgEl.hidden = true;
+    statusBox.hidden = false;
+    statusBox.replaceChildren(
+      h("p", { style: "margin:0 0 10px;color:var(--text-primary);font-weight:600" }, "Couldn’t load the lyrics image."),
+      h("div", { className: "state-actions", style: "margin-top:10px" },
+        h("button", {
+          type: "button",
+          className: "btn-secondary",
+          onclick: () => {
+            statusBox.textContent = "Loading lyrics image…";
+            imgEl.src = imageUrl + (imageUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+          }
+        }, "Retry"),
+        h("a", {
+          href: imageUrl,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          className: "btn-primary"
+        }, "Open Image Link")
+      )
+    );
+  };
+
+  return {
+    el: stage,
+    zoomIn: () => setZoom(zoom + 0.5, null, true),
+    zoomOut: () => setZoom(zoom - 0.5, null, true),
+    reset: () => setZoom(1, null, true),
+    getZoom: () => zoom,
+    setInvert: (v) => imgEl.classList.toggle("is-inverted", v),
+    refresh: onResize,
+    cleanup: () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener("resize", onResize);
+    }
+  };
+}
+
+function openFullscreenViewer(s, imageUrl, prevSong, nextSong, onInvertSync) {
+  closeFullscreen();
+  document.body.classList.add("modal-open");
+
+  let zoomReadout;
+  let reader;
+
+  const invBtn = h("button", {
+    type: "button",
+    className: "icon-btn",
+    "aria-pressed": String(imgInvert),
+    "aria-label": "Toggle night paper contrast",
+    title: "Night paper contrast",
+    onclick: () => {
+      imgInvert = !imgInvert;
+      store.set("cp_img_invert", imgInvert ? "1" : "0");
+      invBtn.setAttribute("aria-pressed", String(imgInvert));
+      reader.setInvert(imgInvert);
+      if (onInvertSync) onInvertSync();
+    }
+  }, svg(ICONS.contrast));
+
+  zoomReadout = h("button", {
+    type: "button",
+    className: "size-readout",
+    title: "Reset zoom",
+    "aria-label": "Reset image zoom",
+    onclick: () => reader.reset()
+  }, "100%");
+
+  reader = createImageReader({
+    imageUrl,
+    altText: (s.englishTitle || s.title || "Carol") + " lyrics",
+    fullscreen: true,
+    onZoomChange: z => {
+      zoomReadout.textContent = Math.round(z * 100) + "%";
+    }
+  });
+
+  const navStep = target => {
+    if (!target) return;
+    keepFullscreen = true;
+    location.hash = "#song-" + target.id;
+  };
+
+  const modal = h("div", { className: "fs-modal", role: "dialog", "aria-modal": "true", "aria-label": s.title + " lyrics viewer" },
+    h("div", { className: "fs-bar" },
+      h("div", { className: "fs-titles" },
+        h("h3", { className: "fs-title", lang: "ml" }, s.title),
+        h("p", { className: "fs-sub" }, "Carol #" + String(s.id).padStart(2, "0") + " · Pinch or double-tap to zoom")
+      ),
+      h("div", { className: "topbar-actions" },
+        invBtn,
+        h("button", {
+          type: "button",
+          className: "icon-btn",
+          "aria-label": "Close fullscreen viewer",
+          onclick: closeFullscreen
+        }, svg(ICONS.close))
+      )
+    ),
+    reader.el,
+    h("div", { className: "fs-dock", role: "toolbar", "aria-label": "Fullscreen controls" },
+      h("div", { className: "dock-group" },
+        h("button", { type: "button", className: "dock-btn", "aria-label": "Zoom out", onclick: () => reader.zoomOut() }, "−"),
+        zoomReadout,
+        h("button", { type: "button", className: "dock-btn", "aria-label": "Zoom in", onclick: () => reader.zoomIn() }, "+")
+      ),
+      h("div", { className: "dock-group" },
+        h("button", { type: "button", className: "dock-btn", disabled: !prevSong, "aria-label": "Previous carol", onclick: () => navStep(prevSong) }, svg(ICONS.back)),
+        h("button", { type: "button", className: "dock-btn", disabled: !nextSong, "aria-label": "Next carol", onclick: () => navStep(nextSong) }, svg(ICONS.next))
+      )
+    )
+  );
+
+  const onKey = e => {
+    if (e.key === "Escape") closeFullscreen();
+  };
+  document.addEventListener("keydown", onKey);
+
+  document.body.append(modal);
+  requestAnimationFrame(() => reader.refresh());
+
+  fullscreenModal = {
+    el: modal,
+    cleanup: () => {
+      reader.cleanup();
+      document.removeEventListener("keydown", onKey);
+    }
+  };
+}
+
 function showSong(s) {
+  if (activeCleanup) { activeCleanup(); activeCleanup = null; }
   const hasLyrics = hasText(s.lyrics);
   const hasMg = hasText(s.lyricsManglish);
   const imageUrl = getLyricsImage(s);
@@ -2206,75 +2777,70 @@ function showSong(s) {
   );
 
   if (isImageMode) {
-    let imgZoom = 100;
+    let reader;
     const zoomLabel = h("button", {
       type: "button",
       className: "size-readout",
       title: "Reset zoom",
       "aria-label": "Reset image zoom",
-      onclick: () => { imgZoom = 100; paintImg(); }
+      onclick: () => reader.reset()
     }, "100%");
 
-    const statusBox = h("div", { className: "lyrics-img-status" }, "Loading lyrics image…");
-    const imgEl = h("img", {
-      className: "lyrics-img",
-      src: imageUrl,
-      alt: (s.englishTitle || s.title || "Carol") + " lyrics",
-      hidden: true
+    const invBtn = h("button", {
+      type: "button",
+      className: "dock-btn",
+      "aria-pressed": String(imgInvert),
+      "aria-label": "Toggle night paper contrast",
+      title: "Night paper contrast",
+      onclick: () => {
+        imgInvert = !imgInvert;
+        store.set("cp_img_invert", imgInvert ? "1" : "0");
+        invBtn.setAttribute("aria-pressed", String(imgInvert));
+        reader.setInvert(imgInvert);
+      }
+    }, svg(ICONS.contrast));
+
+    const openFs = () => openFullscreenViewer(s, imageUrl, prevSong, nextSong, () => {
+      invBtn.setAttribute("aria-pressed", String(imgInvert));
+      reader.setInvert(imgInvert);
     });
-    const imgScroll = h("div", { className: "lyrics-image-scroll" }, statusBox, imgEl);
 
-    function paintImg() {
-      imgEl.style.width = imgZoom + "%";
-      zoomLabel.textContent = imgZoom + "%";
-    }
+    reader = createImageReader({
+      imageUrl,
+      altText: (s.englishTitle || s.title || "Carol") + " lyrics",
+      fullscreen: false,
+      onOpenFullscreen: openFs,
+      onZoomChange: z => {
+        zoomLabel.textContent = Math.round(z * 100) + "%";
+      }
+    });
 
-    imgEl.onload = () => {
-      statusBox.hidden = true;
-      imgEl.hidden = false;
-      paintImg();
-    };
-
-    imgEl.onerror = () => {
-      imgEl.hidden = true;
-      statusBox.hidden = false;
-      statusBox.replaceChildren(
-        h("p", { style: "margin:0 0 10px;color:var(--text-primary);font-weight:600" }, "Couldn’t load the lyrics image."),
-        h("div", { className: "state-actions", style: "margin-top:10px" },
-          h("button", {
-            type: "button",
-            className: "btn-secondary",
-            onclick: () => {
-              statusBox.textContent = "Loading lyrics image…";
-              imgEl.src = imageUrl + (imageUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
-            }
-          }, "Retry"),
-          h("a", {
-            href: imageUrl,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            className: "btn-primary"
-          }, "Open Image Link")
-        )
-      );
-    };
+    activeCleanup = () => reader.cleanup();
 
     const dock = h("div", { className: "reader-dock", role: "toolbar", "aria-label": "Lyrics image controls" },
       h("div", { className: "reader-dock-inner" },
-        h("span", { className: "dock-tag" }, "Image Lyrics"),
+        h("div", { className: "dock-group" },
+          h("button", {
+            type: "button",
+            className: "dock-btn",
+            "aria-label": "Open fullscreen viewer",
+            onclick: openFs
+          }, svg(ICONS.expand), h("span", {}, "Full")),
+          invBtn
+        ),
         h("div", { className: "dock-group" },
           h("button", {
             type: "button",
             className: "dock-btn",
             "aria-label": "Zoom out",
-            onclick: () => { imgZoom = Math.max(100, imgZoom - 25); paintImg(); }
+            onclick: () => reader.zoomOut()
           }, "−"),
           zoomLabel,
           h("button", {
             type: "button",
             className: "dock-btn",
             "aria-label": "Zoom in",
-            onclick: () => { imgZoom = Math.min(250, imgZoom + 25); paintImg(); }
+            onclick: () => reader.zoomIn()
           }, "+")
         ),
         navButtons
@@ -2283,11 +2849,22 @@ function showSong(s) {
 
     app.replaceChildren(h("div", { className: "screen-anim" },
       headerCard,
-      h("section", { className: "lyrics-card image-mode" }, imgScroll),
+      h("section", { className: "lyrics-card image-mode" },
+        reader.el,
+        h("p", { className: "stage-hint" }, "Pinch or double-tap image to zoom · Drag when zoomed")
+      ),
       dock
     ));
+
+    if (keepFullscreen) {
+      keepFullscreen = false;
+      openFs();
+    }
     return;
   }
+
+  keepFullscreen = false;
+  closeFullscreen();
 
   if (!hasLyrics && !hasMg) {
     const dock = h("div", { className: "reader-dock", role: "toolbar", "aria-label": "Carol navigation" },
