@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Carol Petti · കരോൾ പെട്ടി</title>
+<title>Christmas Sandhya Season 3 · ക്രിസ്തുമസ് സന്ധ്യ സീസൺ 3</title>
 <meta name="description" content="Christmas carol lyrics in Malayalam and Manglish for Kalathattu Granthasala.">
 <meta name="theme-color" content="#07110D">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -229,7 +229,7 @@ body.closed .bulb {
 .topbar-titles { min-width: 0; }
 .topbar-title {
   margin: 0;
-  font: 400 1.25rem/1.15 "Yeseva One", serif;
+  font: 400 clamp(1rem, 4.6vw, 1.25rem)/1.15 "Yeseva One", serif;
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
@@ -1572,8 +1572,8 @@ body.in-song .toast {
   <aside class="sidebar" aria-label="Application sidebar">
     <div class="brand-card">
       <div class="brand-star" id="sidebar-star"></div>
-      <h1 class="brand-name">Carol Petti</h1>
-      <p class="brand-ml">കരോൾ പെട്ടി</p>
+      <h1 class="brand-name">Christmas Sandhya Season 3</h1>
+      <p class="brand-ml">ക്രിസ്തുമസ് സന്ധ്യ സീസൺ 3</p>
       <div class="status-pill" id="sidebar-status">
         <span class="status-dot"></span>
         <span>Checking…</span>
@@ -1939,8 +1939,8 @@ function renderTopbar() {
   const statusText = serviceState === "open" ? "Open" : serviceState === "closed" ? "Closed" : serviceState === "error" ? "Offline" : "Loading";
   const statusClass = serviceState === "open" ? " open" : serviceState === "closed" ? " closed" : "";
 
-  const titleText = isAbout ? "About Carol Petti" : "Carol Petti";
-  const subText = isAbout ? "കരോൾ പെട്ടിയെക്കുറിച്ച്" : "കരോൾ പെട്ടി";
+  const titleText = isAbout ? "About Christmas Sandhya" : "Christmas Sandhya Season 3";
+  const subText = isAbout ? "ക്രിസ്തുമസ് സന്ധ്യ സീസൺ 3-നെക്കുറിച്ച്" : "ക്രിസ്തുമസ് സന്ധ്യ സീസൺ 3";
 
   topbar.replaceChildren(h("div", { className: "topbar-inner" },
     h("div", { className: "topbar-brand" },
@@ -2110,7 +2110,7 @@ function showClosed() {
       "Visit the website on the next carol practice or carol service."),
     h("div", { className: "state-actions" },
       h("button", { type: "button", className: "btn-secondary", onclick: load }, "Check Again"),
-      h("a", { href: "#about", className: "btn-primary" }, "About Carol Petti")
+      h("a", { href: "#about", className: "btn-primary" }, "About Christmas Sandhya")
     )
   ));
 }
@@ -2122,7 +2122,7 @@ function showError() {
     h("p", { className: "small ml", lang: "ml" }, "പാട്ടുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ."),
     h("div", { className: "state-actions" },
       h("button", { type: "button", className: "btn-primary", onclick: load }, "Try Again"),
-      h("a", { href: "#about", className: "btn-secondary" }, "About Carol Petti")
+      h("a", { href: "#about", className: "btn-secondary" }, "About Christmas Sandhya")
     )
   ));
 }
@@ -2973,8 +2973,8 @@ function showAbout(animate = true) {
   app.replaceChildren(h("div", { className: "about-stack" + (animate ? " screen-anim" : "") },
     h("section", { className: "about-hero" },
       h("div", { className: "about-star-wrap" }, svg(bethlehemStar())),
-      h("h2", { className: "about-title" }, "Carol Petti"),
-      h("p", { className: "about-ml-title", lang: "ml" }, "കരോൾ പെട്ടി"),
+      h("h2", { className: "about-title" }, "Christmas Sandhya Season 3"),
+      h("p", { className: "about-ml-title", lang: "ml" }, "ക്രിസ്തുമസ് സന്ധ്യ സീസൺ 3"),
       h("span", { className: "library-badge" },
         h("span", { style: "white-space:nowrap" }, "Kalathattu Granthasala"),
         h("span", { "aria-hidden": "true", style: "opacity:.6" }, "·"),
@@ -2987,17 +2987,17 @@ function showAbout(animate = true) {
       h("div", { className: "lang-block" },
         h("span", { className: "lang-tag" }, "English"),
         h("p", { className: "en" },
-          "Carol Petti is a digital Christmas carol song book made for the library Kalathattu Granthasala. It brings carol lyrics together in Malayalam and Manglish so singers can read and sing along easily during carol practice and Christmas carol service.")
+          "Christmas Sandhya Season 3 is a digital Christmas carol song book made for the library Kalathattu Granthasala. It brings carol lyrics together in Malayalam and Manglish so singers can read and sing along easily during carol practice and Christmas carol service.")
       ),
       h("div", { className: "lang-block", lang: "ml" },
         h("span", { className: "lang-tag" }, "മലയാളം"),
         h("p", { className: "ml" },
-          "കളത്തട്ട് ഗ്രന്ഥശാലയ്ക്കായി ഒരുക്കിയ കരോൾ ഗാനങ്ങളുടെ പെട്ടിയാണ് കരോൾ പെട്ടി. കരോൾ പ്രാക്ടീസിലും ക്രിസ്മസ് കരോൾ സർവീസിലും പാട്ടുകൾ എളുപ്പത്തിൽ നോക്കി പാടാനായി മലയാളത്തിലും മംഗ്ലീഷിലും വരികൾ ഇതിൽ ഉൾപ്പെടുത്തിയിരിക്കുന്നു.")
+          "കളത്തട്ട് ഗ്രന്ഥശാലയ്ക്കായി ഒരുക്കിയ കരോൾ ഗാനങ്ങളുടെ ഡിജിറ്റൽ ശേഖരമാണ് ക്രിസ്തുമസ് സന്ധ്യ സീസൺ 3. കരോൾ പ്രാക്ടീസിലും ക്രിസ്തുമസ് കരോൾ സർവീസിലും പാട്ടുകൾ എളുപ്പത്തിൽ നോക്കി പാടാനായി മലയാളത്തിലും മംഗ്ലീഷിലും വരികൾ ഇതിൽ ഉൾപ്പെടുത്തിയിരിക്കുന്നു.")
       ),
       h("div", { className: "lang-block" },
         h("span", { className: "lang-tag" }, "Manglish"),
         h("p", { className: "en" },
-          "Kalathattu Granthasala library-kkaayi orukkiya carol gaanangalude pettiyaanu Carol Petti. Carol practice-ilum Christmas carol service-ilum paattukal eluppathil nokki paadaan Malayalam-ilum Manglish-ilum lyrics ithil labhyamaanu.")
+          "Kalathattu Granthasala library-kkaayi orukkiya carol gaanangalude digital sekharamaanu Christmas Sandhya Season 3. Carol practice-ilum Christmas carol service-ilum paattukal eluppathil nokki paadaan Malayalam-ilum Manglish-ilum lyrics ithil labhyamaanu.")
       )
     ),
 
