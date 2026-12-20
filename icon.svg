@@ -1,22 +1,76 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
-      <stop offset="0%" stop-color="#17382B"/>
+    <radialGradient id="bg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#193C2D"/>
       <stop offset="100%" stop-color="#07110D"/>
     </radialGradient>
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#F2B84B" stop-opacity="0.72"/>
-      <stop offset="60%" stop-color="#F2B84B" stop-opacity="0.18"/>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F7C75B" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#F2B84B" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#F2B84B" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFDF2"/>
+      <stop offset="65%" stop-color="#FFE18D"/>
+      <stop offset="100%" stop-color="#F2B84B"/>
+    </radialGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <rect x="16" y="16" width="480" height="480" rx="98" fill="none" stroke="#F2B84B" stroke-opacity="0.22" stroke-width="4"/>
-  <line x1="256" y1="0" x2="256" y2="112" stroke="#F2B84B" stroke-opacity="0.45" stroke-width="6"/>
-  <circle cx="256" cy="272" r="185" fill="url(#glow)"/>
-  <polygon fill="#F2B84B" points="256,108 286,214 384,160 330,258 436,288 330,318 384,416 286,362 256,468 226,362 128,416 182,318 76,288 182,258 128,160 226,214"/>
-  <circle cx="256" cy="288" r="38" fill="#FFF6D6"/>
-  <circle cx="230" cy="96" r="10" fill="#C93B4B"/>
-  <circle cx="282" cy="96" r="10" fill="#C93B4B"/>
-  <circle cx="256" cy="84" r="11" fill="#E04E5F"/>
+
+  <!-- App Icon Background -->
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="18" y="18" width="476" height="476" rx="100" fill="none" stroke="#F2B84B" stroke-opacity="0.24" stroke-width="4"/>
+
+  <!-- Ambient Lantern Glow -->
+  <circle cx="256" cy="284" r="196" fill="url(#halo)"/>
+
+  <!-- Hanging Cord -->
+  <line x1="256" y1="18" x2="256" y2="86" stroke="#D9E6DF" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Holly Leaves Crown -->
+  <path d="M256,96 C236,74 202,72 184,88 C202,102 226,110 256,104 Z" fill="#2D7D54" stroke="#184730" stroke-width="3"/>
+  <path d="M256,96 C276,74 310,72 328,88 C310,102 286,110 256,104 Z" fill="#256B47" stroke="#184730" stroke-width="3"/>
+
+  <!-- Brass Hanging Eyelet -->
+  <circle cx="256" cy="106" r="13" fill="none" stroke="#F7C75B" stroke-width="6"/>
+
+  <!-- Holly Berries -->
+  <circle cx="241" cy="96" r="12" fill="#C93B4B"/>
+  <circle cx="271" cy="96" r="12" fill="#B83040"/>
+  <circle cx="256" cy="83" r="13" fill="#E35362"/>
+  <circle cx="252" cy="79" r="3.5" fill="#FFC4CB"/>
+
+  <!-- Faceted 8-Point Bethlehem Star Lantern (Center 256, 284) -->
+  <!-- North Cardinal Point -->
+  <polygon points="256,284 256,116 234,230" fill="#FFE08A"/>
+  <polygon points="256,284 256,116 278,230" fill="#D58E22"/>
+  <!-- North-East Diagonal -->
+  <polygon points="256,284 348,192 278,230" fill="#F9CA62"/>
+  <polygon points="256,284 348,192 310,262" fill="#C77E19"/>
+  <!-- East Cardinal Point -->
+  <polygon points="256,284 424,284 310,262" fill="#FFE08A"/>
+  <polygon points="256,284 424,284 310,306" fill="#D58E22"/>
+  <!-- South-East Diagonal -->
+  <polygon points="256,284 348,376 310,306" fill="#F9CA62"/>
+  <polygon points="256,284 348,376 278,338" fill="#C77E19"/>
+  <!-- South Cardinal Point -->
+  <polygon points="256,284 256,452 278,338" fill="#D58E22"/>
+  <polygon points="256,284 256,452 234,338" fill="#FFE08A"/>
+  <!-- South-West Diagonal -->
+  <polygon points="256,284 164,376 234,338" fill="#C77E19"/>
+  <polygon points="256,284 164,376 202,306" fill="#F9CA62"/>
+  <!-- West Cardinal Point -->
+  <polygon points="256,284 88,284 202,306" fill="#D58E22"/>
+  <polygon points="256,284 88,284 202,262" fill="#FFE08A"/>
+  <!-- North-West Diagonal -->
+  <polygon points="256,284 164,192 202,262" fill="#C77E19"/>
+  <polygon points="256,284 164,192 234,230" fill="#F9CA62"/>
+
+  <!-- Inner Core Jewel -->
+  <circle cx="256" cy="284" r="46" fill="none" stroke="#FFF4CC" stroke-opacity="0.55" stroke-width="3"/>
+  <circle cx="256" cy="284" r="34" fill="url(#core)"/>
+  <path d="M256,260 L262,278 L280,284 L262,290 L256,308 L250,290 L232,284 L250,278 Z" fill="#FFFFFF" fill-opacity="0.85"/>
+
+  <!-- Accent Sparkles -->
+  <path d="M116,138 L120,150 L132,154 L120,158 L116,170 L112,158 L100,154 L112,150 Z" fill="#FFE394" fill-opacity="0.78"/>
+  <path d="M396,386 L399,395 L408,398 L399,401 L396,410 L393,401 L384,398 L393,395 Z" fill="#FFE394" fill-opacity="0.68"/>
 </svg>

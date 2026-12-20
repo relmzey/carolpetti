@@ -233,7 +233,10 @@ body.closed .bulb {
   font-size: 0.78rem;
   color: var(--gold);
   font-family: "Noto Serif Malayalam", serif;
-  line-height: 1.2;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .topbar-actions {
@@ -350,14 +353,7 @@ body.closed .bulb {
 }
 
 body.in-song .screen-host {
-  padding-bottom: calc(120px + env(safe-area-inset-bottom));
-}
-
-@media (max-width: 440px) {
-  .reader-dock { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
-  .seg-btn { min-height: 36px; padding: 5px 11px; font-size: 0.84rem; }
-  .dock-btn { min-width: 36px; min-height: 36px; padding: 0 9px; }
-  .size-readout { min-width: 40px; font-size: 0.74rem; }
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
 }
 
 .screen-anim {
@@ -371,18 +367,21 @@ body.in-song .screen-host {
 
 /* Star Logo Animation */
 .star-glow {
-  transform-origin: 50px 60px;
+  transform-origin: 60px 72px;
   animation: starPulse 3.2s ease-in-out infinite;
 }
 
 @keyframes starPulse {
-  0%, 100% { opacity: 0.9; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.95); }
+  0%, 100% { opacity: 0.92; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.95); }
 }
 
 body.closed .star-glow { animation: none; opacity: 0.1; }
-body.closed .star-body { fill: #5D7066; }
-body.closed .star-core { fill: #9DB0A6; }
+body.closed .star-lit { fill: #7E9187; }
+body.closed .star-shade { fill: #53645B; }
+body.closed .star-core { fill: #B4C4BC; }
+body.closed .star-ring { stroke: #8FA198; }
+body.closed .star-sparkle { opacity: 0.25; }
 
 /* Hero Banner on Carols Screen */
 .carols-hero {
@@ -666,21 +665,27 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 }
 
 .fav-btn {
-  width: 48px;
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  align-self: center;
   flex-shrink: 0;
-  border: none;
-  border-left: 1px solid rgba(255, 255, 255, 0.05);
-  background: transparent;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
   color: var(--text-muted);
   display: grid;
   place-items: center;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
 }
 
 .fav-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border);
   color: var(--gold);
 }
+
+.fav-btn:active { transform: scale(0.94); }
 
 .song-chevron {
   color: var(--text-muted);
@@ -755,11 +760,27 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 }
 
 .lyrics-card {
+  position: relative;
+  overflow: hidden;
   border-radius: var(--radius-lg);
   padding: 22px 20px;
   background: linear-gradient(180deg, rgba(17, 35, 27, 0.94), rgba(12, 26, 20, 0.96));
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
+}
+
+.lyrics-card::before,
+.carols-hero::before,
+.reader-header-card::before,
+.about-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242, 184, 75, 0.5), rgba(201, 59, 75, 0.38), transparent);
+  pointer-events: none;
 }
 
 .lyrics {
@@ -913,6 +934,20 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
   padding: 6px 4px;
 }
 
+@media (max-width: 560px) {
+  .reader-dock { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+  .reader-dock-inner { gap: 6px; flex-wrap: nowrap; }
+  .seg-btn { min-height: 34px; padding: 4px 10px; font-size: 0.8rem; }
+  .dock-group { gap: 4px; }
+  .dock-btn { min-width: 34px; min-height: 34px; padding: 0 8px; font-size: 0.82rem; border-radius: 10px; }
+  .size-readout { min-width: 36px; font-size: 0.74rem; padding: 4px 2px; }
+}
+
+@media (max-width: 350px) {
+  .reader-dock-inner { flex-wrap: wrap; justify-content: center; }
+  body.in-song .screen-host { padding-bottom: calc(118px + env(safe-area-inset-bottom)); }
+}
+
 /* About Screen */
 .about-stack {
   display: grid;
@@ -954,14 +989,18 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .library-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+  padding: 7px 14px;
+  border-radius: 14px;
   background: rgba(201, 59, 75, 0.18);
   border: 1px solid rgba(229, 91, 106, 0.36);
   color: #FFDCE0;
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   font-weight: 600;
+  line-height: 1.35;
 }
 
 .info-card {
@@ -1217,7 +1256,7 @@ body.in-song .bottom-nav { display: none; }
 }
 
 body.in-song .toast {
-  bottom: calc(114px + env(safe-area-inset-bottom));
+  bottom: calc(82px + env(safe-area-inset-bottom));
 }
 
 .toast.show {
@@ -1540,12 +1579,13 @@ const ICONS = {
   lang: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>`,
   starOutline: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
   starFilled: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-  miniStar: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><polygon class="star-body" fill="#F2B84B" points="12,2 14.1,8.8 20.5,5.5 17.2,11.9 23,14 17.2,16.1 20.5,22.5 14.1,19.2 12,24 9.9,19.2 3.5,22.5 6.8,16.1 1,14 6.8,11.9 3.5,5.5 9.9,8.8"/><circle class="star-core" cx="12" cy="14" r="2.6" fill="#FFF6D6"/></svg>`
+  miniStar: `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><polygon class="star-lit" fill="#FFE08A" points="12,12 12,1 9.6,8.8"/><polygon class="star-shade" fill="#D58E22" points="12,12 12,1 14.4,8.8"/><polygon class="star-lit" fill="#F9CA62" points="12,12 18.8,5.2 14.4,8.8"/><polygon class="star-shade" fill="#C77E19" points="12,12 18.8,5.2 15.2,9.6"/><polygon class="star-lit" fill="#FFE08A" points="12,12 23,12 15.2,9.6"/><polygon class="star-shade" fill="#D58E22" points="12,12 23,12 15.2,14.4"/><polygon class="star-lit" fill="#F9CA62" points="12,12 18.8,18.8 15.2,14.4"/><polygon class="star-shade" fill="#C77E19" points="12,12 18.8,18.8 14.4,15.2"/><polygon class="star-shade" fill="#D58E22" points="12,12 12,23 14.4,15.2"/><polygon class="star-lit" fill="#FFE08A" points="12,12 12,23 9.6,15.2"/><polygon class="star-shade" fill="#C77E19" points="12,12 5.2,18.8 9.6,15.2"/><polygon class="star-lit" fill="#F9CA62" points="12,12 5.2,18.8 8.8,14.4"/><polygon class="star-shade" fill="#D58E22" points="12,12 1,12 8.8,14.4"/><polygon class="star-lit" fill="#FFE08A" points="12,12 1,12 8.8,9.6"/><polygon class="star-shade" fill="#C77E19" points="12,12 5.2,5.2 8.8,9.6"/><polygon class="star-lit" fill="#F9CA62" points="12,12 5.2,5.2 9.6,8.8"/><circle class="star-core" cx="12" cy="12" r="2.7" fill="#FFF7DB"/></svg>`
 };
 
 function bethlehemStar() {
   const gid = "starHalo-" + (++svgSeq);
-  return `<svg viewBox="0 0 100 108" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="#F2B84B" stop-opacity=".88"/><stop offset="1" stop-color="#F2B84B" stop-opacity="0"/></radialGradient></defs><line x1="50" y1="0" x2="50" y2="26" stroke="#D9E6DF" stroke-opacity=".45" stroke-width="1.8"/><circle class="star-glow" cx="50" cy="60" r="44" fill="url(#${gid})"/><circle cx="44" cy="24" r="3" fill="#C93B4B"/><circle cx="56" cy="24" r="3" fill="#C93B4B"/><circle cx="50" cy="20" r="3.2" fill="#E55B6A"/><polygon class="star-body" fill="#F2B84B" points="50,26 55.7,46.1 74,36 63.9,54.3 84,60 63.9,65.7 74,84 55.7,73.9 50,94 44.3,73.9 26,84 36.1,65.7 16,60 36.1,54.3 26,36 44.3,46.1"/><circle class="star-core" cx="50" cy="60" r="9" fill="#FFF6D6"/></svg>`;
+  const cid = "starCore-" + svgSeq;
+  return `<svg viewBox="0 0 120 128" width="100%" height="100%" aria-hidden="true"><defs><radialGradient id="${gid}"><stop offset="0" stop-color="#F7C75B" stop-opacity=".82"/><stop offset=".55" stop-color="#F2B84B" stop-opacity=".22"/><stop offset="1" stop-color="#F2B84B" stop-opacity="0"/></radialGradient><radialGradient id="${cid}"><stop offset="0" stop-color="#FFFDF2"/><stop offset=".68" stop-color="#FFE18D"/><stop offset="1" stop-color="#F2B84B"/></radialGradient></defs><line x1="60" y1="0" x2="60" y2="21" stroke="#D9E6DF" stroke-opacity=".42" stroke-width="1.8" stroke-linecap="round"/><circle class="star-glow" cx="60" cy="72" r="50" fill="url(#${gid})"/><path d="M60,24 C55,18 46,17 41,22 C46,26 52,28 60,26 Z" fill="#2D7D54" stroke="#184730" stroke-width="1.1"/><path d="M60,24 C65,18 74,17 79,22 C74,26 68,28 60,26 Z" fill="#256B47" stroke="#184730" stroke-width="1.1"/><circle class="star-ring" cx="60" cy="27" r="3.4" fill="none" stroke="#F7C75B" stroke-width="1.6"/><circle cx="56" cy="24" r="2.9" fill="#C93B4B"/><circle cx="64" cy="24" r="2.9" fill="#B83040"/><circle cx="60" cy="20.6" r="3.2" fill="#E35362"/><circle cx="59" cy="19.6" r=".9" fill="#FFD1D7"/><polygon class="star-lit" fill="#FFE08A" points="60,72 60,29 54,58"/><polygon class="star-shade" fill="#D58E22" points="60,72 60,29 66,58"/><polygon class="star-lit" fill="#F9CA62" points="60,72 84,48 66,58"/><polygon class="star-shade" fill="#C77E19" points="60,72 84,48 74,66"/><polygon class="star-lit" fill="#FFE08A" points="60,72 103,72 74,66"/><polygon class="star-shade" fill="#D58E22" points="60,72 103,72 74,78"/><polygon class="star-lit" fill="#F9CA62" points="60,72 84,96 74,78"/><polygon class="star-shade" fill="#C77E19" points="60,72 84,96 66,86"/><polygon class="star-shade" fill="#D58E22" points="60,72 60,115 66,86"/><polygon class="star-lit" fill="#FFE08A" points="60,72 60,115 54,86"/><polygon class="star-shade" fill="#C77E19" points="60,72 36,96 54,86"/><polygon class="star-lit" fill="#F9CA62" points="60,72 36,96 46,78"/><polygon class="star-shade" fill="#D58E22" points="60,72 17,72 46,78"/><polygon class="star-lit" fill="#FFE08A" points="60,72 17,72 46,66"/><polygon class="star-shade" fill="#C77E19" points="60,72 36,48 46,66"/><polygon class="star-lit" fill="#F9CA62" points="60,72 36,48 54,58"/><circle class="star-ring" cx="60" cy="72" r="12" fill="none" stroke="#FFF4CC" stroke-opacity=".55" stroke-width="1"/><circle class="star-core" cx="60" cy="72" r="8.6" fill="url(#${cid})"/><path d="M60,65.5 L61.6,70.4 L66.5,72 L61.6,73.6 L60,78.5 L58.4,73.6 L53.5,72 L58.4,70.4 Z" fill="#FFFFFF" fill-opacity=".88"/><path class="star-sparkle" d="M23,35 L24.2,38.5 L27.7,39.7 L24.2,40.9 L23,44.4 L21.8,40.9 L18.3,39.7 L21.8,38.5 Z" fill="#FFE394" fill-opacity=".82"/><path class="star-sparkle" d="M97,99 L98,101.8 L100.8,102.8 L98,103.8 L97,106.6 L96,103.8 L93.2,102.8 L96,101.8 Z" fill="#FFE394" fill-opacity=".72"/></svg>`;
 }
 
 function hasText(v) {
@@ -1763,7 +1803,7 @@ function renderTopbar() {
   const statusClass = serviceState === "open" ? " open" : serviceState === "closed" ? " closed" : "";
 
   const titleText = isAbout ? "About Carol Petti" : "Carol Petti";
-  const subText = isAbout ? "കരോൾ പെട്ടിയെക്കുറിച്ച്" : "കരോൾ പെട്ടി · Kalathattu Granthasala";
+  const subText = isAbout ? "കരോൾ പെട്ടിയെക്കുറിച്ച്" : "കരോൾ പെട്ടി";
 
   topbar.replaceChildren(h("div", { className: "topbar-inner" },
     h("div", { className: "topbar-brand" },
@@ -2358,7 +2398,11 @@ function showAbout(animate = true) {
       h("div", { className: "about-star-wrap" }, svg(bethlehemStar())),
       h("h2", { className: "about-title" }, "Carol Petti"),
       h("p", { className: "about-ml-title", lang: "ml" }, "കരോൾ പെട്ടി"),
-      h("span", { className: "library-badge" }, "Kalathattu Granthasala · കളത്തട്ട് ഗ്രന്ഥശാല")
+      h("span", { className: "library-badge" },
+        h("span", { style: "white-space:nowrap" }, "Kalathattu Granthasala"),
+        h("span", { "aria-hidden": "true", style: "opacity:.6" }, "·"),
+        h("span", { lang: "ml", style: "white-space:nowrap" }, "കളത്തട്ട് ഗ്രന്ഥശാല")
+      )
     ),
 
     h("section", { className: "info-card" },
@@ -2384,7 +2428,7 @@ function showAbout(animate = true) {
       h("h3", { className: "card-heading" }, "Using the App"),
       h("div", { className: "feature-grid" },
         feature(ICONS.book, "Christmas Carol Songbook", "Search carols by Malayalam title, English title, number, or artist, and star favorites for quick access."),
-        feature(ICONS.lang, "Malayalam & Manglish Scripts", "Switch between Malayalam and Manglish inside the lyrics reader anytime without losing your place."),
+        feature(ICONS.lang, "Malayalam, Manglish & Sheet Images", "Switch between Malayalam and Manglish anytime, or view lyrics sheet images with zoom when provided."),
         feature(ICONS.bulb, "Built for Night Carol Rounds", "Dark Christmas theme with warm candlelight text, adjustable lyric size, and screen-awake support.")
       )
     ),
