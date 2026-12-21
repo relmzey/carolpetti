@@ -1303,6 +1303,23 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 }
 .state-card .ml { font-family: "Noto Serif Malayalam", serif; }
 .state-card .en { font-family: "Lora", serif; }
+.state-card .thanks {
+  margin-top: 16px;
+  padding: 18px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card-2);
+  border: 1px solid var(--border-gold);
+}
+.state-card .thanks-text {
+  margin: 0 0 10px;
+  line-height: 1.9;
+  color: var(--text-primary);
+}
+.state-card .thanks-sign {
+  margin: 0;
+  font-weight: 700;
+  color: var(--gold);
+}
 .state-actions {
   display: flex;
   justify-content: center;
@@ -2108,6 +2125,11 @@ function showClosed() {
       "Adutha Carol practice-inO Carol service-inO website veendum sandarshikkoo."),
     block("en", "en", "This year’s carol service has ended.",
       "Visit the website on the next carol practice or carol service."),
+    h("div", { className: "thanks", lang: "ml" },
+      h("p", { className: "thanks-text ml" },
+        "കളത്തട്ട് ഗ്രന്ഥശാലയുടെ ക്രിസ്തുമസ് കരോൾ സർവീസിൽ ആദ്യ അവസാനത്തോളം പങ്കെടുത്ത മുഴുവൻ ഗ്രന്ഥശാല പ്രവർത്തകർക്കും കളത്തട്ട് ഗ്രന്ഥശാലയുടെ ആത്മാർത്ഥമായ നന്ദിയും സ്നേഹവും അറിയിക്കുന്നു."),
+      h("p", { className: "thanks-sign ml" }, "കളത്തട്ട് ഗ്രന്ഥശാല")
+    ),
     h("div", { className: "state-actions" },
       h("button", { type: "button", className: "btn-secondary", onclick: load }, "Check Again"),
       h("a", { href: "#about", className: "btn-primary" }, "About Christmas Sandhya")
